@@ -1,0 +1,3456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toko Sembako "Maju Jaya" — SIM Terintegrasi</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* Reset & Core Design System variables */
+    :root {
+      --bg-base: #060913;
+      --bg-surface: #0f172a;
+      --bg-card: rgba(15, 23, 42, 0.65);
+      --bg-input: #1e293b;
+      --border-color: rgba(255, 255, 255, 0.06);
+      --border-hover: rgba(255, 255, 255, 0.15);
+      
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dark: #64748b;
+
+      /* Module accent colors */
+      --color-tps: #10b981; /* Emerald Green */
+      --color-tps-glow: rgba(16, 185, 129, 0.15);
+      --color-mis: #3b82f6; /* Blue */
+      --color-mis-glow: rgba(59, 130, 246, 0.15);
+      --color-dss: #ec4899; /* Pink/Magenta */
+      --color-dss-glow: rgba(236, 72, 153, 0.15);
+      --color-ess: #f59e0b; /* Amber */
+      --color-ess-glow: rgba(245, 158, 11, 0.15);
+
+      /* Segment badge colors */
+      --badge-household-bg: rgba(59, 130, 246, 0.15);
+      --badge-household-text: #60a5fa;
+      --badge-catering-bg: rgba(6, 182, 212, 0.15);
+      --badge-catering-text: #22d3ee;
+      --badge-reseller-bg: rgba(139, 92, 246, 0.15);
+      --badge-reseller-text: #a78bfa;
+      --badge-retail-bg: rgba(236, 72, 153, 0.15);
+      --badge-retail-text: #f472b6;
+
+      /* Channel badge colors */
+      --badge-walkin-bg: rgba(20, 184, 166, 0.15);
+      --badge-walkin-text: #2dd4bf;
+      --badge-whatsapp-bg: rgba(34, 197, 94, 0.15);
+      --badge-whatsapp-text: #4ade80;
+      --badge-shopee-bg: rgba(249, 115, 22, 0.15);
+      --badge-shopee-text: #fb923c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.05) 0px, transparent 50%),
+        radial-gradient(at 50% 0%, rgba(59, 130, 246, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.05) 0px, transparent 50%);
+      background-attachment: fixed;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-base);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-input);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-dark);
+    }
+
+    /* Layout Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--border-color);
+      background-color: rgba(11, 15, 25, 0.8);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-container {
+      background: linear-gradient(135deg, var(--color-mis) 0%, var(--color-tps) 100%);
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+    }
+
+    .logo-icon {
+      width: 24px;
+      height: 24px;
+      color: white;
+    }
+
+    .logo-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(to right, #ffffff, #e2e8f0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .live-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--color-tps);
+      background: rgba(16, 185, 129, 0.1);
+      padding: 0.25rem 0.6rem;
+      border-radius: 20px;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--color-tps);
+      border-radius: 50%;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.9); opacity: 0.4; }
+      50% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(0.9); opacity: 0.4; }
+    }
+
+    .header-clock {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tabs Bar styling */
+    .tabs-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(15, 23, 42, 0.4);
+    }
+
+    .tab-button {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--text-muted);
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .tab-button:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .tab-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    .tab-text {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tab-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .tab-subtitle {
+      font-size: 0.7rem;
+      color: var(--text-dark);
+    }
+
+    /* Tab Switch Colors */
+    .tab-button.active {
+      color: var(--text-main);
+    }
+
+    .tab-button[onclick*="'tps'"].active {
+      border-bottom-color: var(--color-tps);
+      background: var(--color-tps-glow);
+    }
+    .tab-button[onclick*="'tps'"].active .tab-icon { color: var(--color-tps); }
+
+    .tab-button[onclick*="'mis'"].active {
+      border-bottom-color: var(--color-mis);
+      background: var(--color-mis-glow);
+    }
+    .tab-button[onclick*="'mis'"].active .tab-icon { color: var(--color-mis); }
+
+    .tab-button[onclick*="'dss'"].active {
+      border-bottom-color: var(--color-dss);
+      background: var(--color-dss-glow);
+    }
+    .tab-button[onclick*="'dss'"].active .tab-icon { color: var(--color-dss); }
+
+    .tab-button[onclick*="'ess'"].active {
+      border-bottom-color: var(--color-ess);
+      background: var(--color-ess-glow);
+    }
+    .tab-button[onclick*="'ess'"].active .tab-icon { color: var(--color-ess); }
+
+    /* Content Pane */
+    .tab-content {
+      padding: 1.5rem 2rem;
+      display: none;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.25rem;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Global Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border-radius: 6px;
+      text-transform: capitalize;
+    }
+
+    .badge-household { background: var(--badge-household-bg); color: var(--badge-household-text); }
+    .badge-catering { background: var(--badge-catering-bg); color: var(--badge-catering-text); }
+    .badge-reseller { background: var(--badge-reseller-bg); color: var(--badge-reseller-text); }
+    .badge-retail { background: var(--badge-retail-bg); color: var(--badge-retail-text); }
+
+    .badge-walkin { background: var(--badge-walkin-bg); color: var(--badge-walkin-text); }
+    .badge-whatsapp { background: var(--badge-whatsapp-bg); color: var(--badge-whatsapp-text); }
+    .badge-shopee { background: var(--badge-shopee-bg); color: var(--badge-shopee-text); }
+
+    .badge-selesai { background: rgba(16, 185, 129, 0.15); color: var(--color-tps); }
+    .badge-dibatalkan { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+
+    /* Tables UI */
+    .table-container {
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.8rem;
+    }
+
+    th {
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.75rem 1rem;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    /* Utility Grid & Form Controls */
+    .input-field {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: var(--color-mis);
+      box-shadow: 0 0 8px rgba(59, 130, 246, 0.2);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: 8px;
+      padding: 0.6rem 1.25rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      width: 100%;
+    }
+
+    .btn-tps { background-color: var(--color-tps); color: #060913; }
+    .btn-tps:hover { background-color: #059669; }
+    .btn-mis { background-color: var(--color-mis); color: white; }
+    .btn-mis:hover { background-color: #2563eb; }
+    .btn-dss { background-color: var(--color-dss); color: white; }
+    .btn-dss:hover { background-color: #be185d; }
+    .btn-ess { background-color: var(--color-ess); color: #060913; }
+    .btn-ess:hover { background-color: #d97706; }
+
+    /* Widgets Grid Dashboard */
+    .widgets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .widget-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 90px;
+      backdrop-filter: blur(8px);
+    }
+
+    .widget-lbl {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .widget-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0.35rem 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .widget-sub {
+      font-size: 0.65rem;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .trend-up { color: #10b981; }
+    .trend-down { color: #ef4444; }
+
+    /* Notification Toast */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--color-tps);
+      border-radius: 8px;
+      padding: 0.75rem 1.25rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* MODULES LAYOUTS */
+    
+    /* TPS Layout */
+    .tps-grid {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .tps-filters {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .tps-search-wrapper {
+      flex-grow: 1;
+      position: relative;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.25rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .page-buttons {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .page-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .page-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-hover);
+    }
+
+    .page-btn.active {
+      background: var(--color-tps);
+      color: #060913;
+      border-color: var(--color-tps);
+    }
+
+    .tps-right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .cart-list {
+      max-height: 160px;
+      overflow-y: auto;
+      margin-top: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-right: 4px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+    }
+
+    .cart-item-name {
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 110px;
+    }
+
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cart-btn-qty {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .cart-btn-remove {
+      color: #ef4444;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+
+    .cart-summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 0.75rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    /* MIS Layout */
+    .mis-widgets-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 1400px) {
+      .mis-widgets-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (max-width: 768px) {
+      .mis-widgets-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .dot-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 0.5rem;
+      vertical-align: middle;
+    }
+
+    .mis-charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .chart-wrapper {
+      position: relative;
+      height: 260px;
+      width: 100%;
+    }
+    @media (min-width: 1400px) {
+      .chart-wrapper {
+        height: 340px;
+      }
+    }
+    @media (min-width: 1920px) {
+      .chart-wrapper {
+        height: 440px;
+      }
+    }
+    @media (min-width: 2560px) {
+      .chart-wrapper {
+        height: 520px;
+      }
+    }
+
+    .mis-tables-grid {
+      display: grid;
+      grid-template-columns: 4fr 3fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .mis-footer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .progress-bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .progress-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .progress-bar-outer {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-input);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-bar-inner {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--color-mis);
+      transition: width 0.4s ease-out;
+    }
+
+    /* DSS Layout */
+    .dss-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .dss-role-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--color-dss-glow);
+      color: var(--color-dss);
+      border: 1px solid rgba(236, 72, 153, 0.2);
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+    }
+
+    .dss-scenarios-bar {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .dss-scenario-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+
+    .dss-scenario-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-main);
+    }
+
+    .dss-scenario-btn.active {
+      background: var(--color-dss-glow);
+      color: var(--color-dss);
+      border-color: var(--color-dss);
+    }
+
+    .dss-scenario-content {
+      display: none;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .dss-scenario-content.active {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .dss-formula-box {
+      background: rgba(30, 41, 59, 0.3);
+      border-left: 3px solid var(--color-dss);
+      border-radius: 4px;
+      padding: 0.75rem;
+      font-size: 0.75rem;
+      font-family: monospace;
+      margin-bottom: 1.25rem;
+      color: var(--text-muted);
+    }
+
+    .dss-formula-box strong {
+      color: var(--text-main);
+    }
+
+    .dss-slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .dss-slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .dss-slider-val {
+      color: var(--color-dss);
+    }
+
+    .slider-input {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--bg-input);
+      border-radius: 3px;
+      outline: none;
+    }
+
+    .slider-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--color-dss);
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(236, 72, 153, 0.5);
+    }
+
+    .dss-results-box {
+      margin-top: 1.25rem;
+      background: rgba(255,255,255,0.01);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .dss-results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .dss-res-cell {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dss-res-lbl {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .dss-res-val {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-top: 0.15rem;
+    }
+
+    .dss-recommendation {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      background: rgba(16, 185, 129, 0.05);
+      border: 1px solid rgba(16, 185, 129, 0.15);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dss-recommendation.reject {
+      background: rgba(239, 68, 68, 0.05);
+      border-color: rgba(239, 68, 68, 0.15);
+    }
+
+    /* ESS Layout */
+    .ess-role-badge {
+      background: var(--color-ess-glow);
+      color: var(--color-ess);
+      border-color: rgba(245, 158, 11, 0.2);
+    }
+
+    .ess-trend-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ess-insights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ess-insight-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .ess-insight-item {
+      padding-left: 0.75rem;
+      border-left: 3px solid var(--color-mis);
+      font-size: 0.75rem;
+    }
+
+    .ess-insight-item h5 {
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin-bottom: 0.15rem;
+      color: var(--text-main);
+    }
+
+    .ess-insight-item p {
+      color: var(--text-muted);
+    }
+
+    .ess-recs-container {
+      margin-bottom: 1.5rem;
+    }
+
+    .ess-rec-box {
+      display: grid;
+      grid-template-columns: 3rem 1fr 6.5rem;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
+      transition: background 0.2s;
+    }
+
+    .ess-rec-box:hover {
+      background: rgba(255,255,255,0.03);
+    }
+
+    .ess-rec-icon {
+      background: var(--color-ess-glow);
+      color: var(--color-ess);
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ess-rec-text h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+    }
+
+    .ess-rec-text p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .ess-rec-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .tag-prioritas { background: rgba(245, 158, 11, 0.15); color: var(--color-ess); }
+    .tag-dampak { background: rgba(59, 130, 246, 0.15); color: var(--color-mis); }
+    .tag-urgent { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+
+    .ess-summary-box {
+      border: 1px solid rgba(245, 158, 11, 0.15);
+      border-radius: 12px;
+      padding: 1.25rem;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.03) 0%, transparent 100%);
+    }
+
+    .ess-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 1.5rem;
+      margin-top: 0.85rem;
+    }
+
+    .ess-summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .ess-action-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+    }
+
+    .ess-action-card h5 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--color-ess);
+      margin-bottom: 0.25rem;
+    }
+
+    .ess-action-card ol {
+      padding-left: 1rem;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .ess-summary-text-card {
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .ess-summary-text-card h5 {
+      color: var(--text-main);
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .ess-summary-text-card strong {
+      color: #ef4444;
+    }
+
+    /* Mini tags within cells */
+    .mini-bar {
+      display: inline-block;
+      height: 4px;
+      background: var(--color-mis);
+      border-radius: 2px;
+      margin-left: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo-container">
+        <i data-lucide="store" class="logo-icon"></i>
+      </div>
+      <div>
+        <h1 class="logo-title">Toko Sembako "Maju Jaya"</h1>
+        <p class="logo-subtitle">Sistem Informasi Manajemen Terintegrasi — TPS &rarr; MIS &rarr; DSS &rarr; ESS</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="live-indicator"><span class="live-dot"></span> LIVE</span>
+      <span id="header-clock" class="header-clock">Kam, 11 Jun 2026 21.32.22</span>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs Bar -->
+  <nav class="tabs-container">
+    <button id="tab-tps-btn" class="tab-button active" onclick="switchTab('tps')">
+      <i data-lucide="receipt" class="tab-icon"></i>
+      <div class="tab-text">
+        <span class="tab-title">TPS</span>
+        <span class="tab-subtitle">Transaksi Harian</span>
+      </div>
+    </button>
+    <button id="tab-mis-btn" class="tab-button" onclick="switchTab('mis')">
+      <i data-lucide="bar-chart-3" class="tab-icon"></i>
+      <div class="tab-text">
+        <span class="tab-title">MIS</span>
+        <span class="tab-subtitle">Laporan Manajer</span>
+      </div>
+    </button>
+    <button id="tab-dss-btn" class="tab-button" onclick="switchTab('dss')">
+      <i data-lucide="brain" class="tab-icon"></i>
+      <div class="tab-text">
+        <span class="tab-title">DSS</span>
+        <span class="tab-subtitle">What-If Analisis</span>
+      </div>
+    </button>
+    <button id="tab-ess-btn" class="tab-button" onclick="switchTab('ess')">
+      <i data-lucide="crown" class="tab-icon"></i>
+      <div class="tab-text">
+        <span class="tab-title">ESS</span>
+        <span class="tab-subtitle">Executive Dashboard</span>
+      </div>
+    </button>
+  </nav>
+
+  <!-- Content Containers -->
+
+  <!-- TPS TAB -->
+  <div id="tps-pane" class="tab-content active">
+    <div class="tps-grid">
+      <!-- Left Column: Transactions Log -->
+      <div class="card">
+        <div class="card-title">
+          <i data-lucide="list-filter" style="color: var(--color-tps); width: 18px; height: 18px;"></i>
+          <span>Log Transaksi Penjualan (TPS)</span>
+        </div>
+        
+        <!-- Search and Filters Bar -->
+        <div class="tps-filters">
+          <div class="tps-search-wrapper">
+            <input type="text" id="tps-search" class="input-field" placeholder="Cari nama, kategori, metode pembayaran..." oninput="handleTPSFilterChange()">
+          </div>
+          <select id="filter-segment" class="input-field" style="width: 160px;" onchange="handleTPSFilterChange()">
+            <option value="">Semua Segmen</option>
+            <option value="household">Household</option>
+            <option value="catering">Catering</option>
+            <option value="reseller">Reseller</option>
+            <option value="retail">Retail</option>
+          </select>
+          <select id="filter-channel" class="input-field" style="width: 160px;" onchange="handleTPSFilterChange()">
+            <option value="">Semua Kanal</option>
+            <option value="walk-in">Walk-in</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="shopee">Shopee</option>
+          </select>
+          <select id="filter-status" class="input-field" style="width: 160px;" onchange="handleTPSFilterChange()">
+            <option value="">Semua Status</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Dibatalkan">Dibatalkan</option>
+          </select>
+        </div>
+
+        <!-- Transaction Table -->
+        <div class="table-container">
+          <table id="tps-table">
+            <thead>
+              <tr>
+                <th>ID Transaksi</th>
+                <th>Nama Pelanggan</th>
+                <th>Tanggal</th>
+                <th>Segmen</th>
+                <th>Kanal</th>
+                <th>Kategori</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Bayar</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tps-table-body">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <span id="tps-pagination-text">Showing 1-15 of 150</span>
+          <div class="page-buttons" id="tps-page-buttons">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Checkout Counter Form -->
+      <div class="tps-right-panel">
+        <div class="card">
+          <div class="card-title">
+            <i data-lucide="shopping-bag" style="color: var(--color-tps); width: 18px; height: 18px;"></i>
+            <span>Simulasi Mesin Kasir</span>
+          </div>
+          
+          <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+            <!-- Customer Metadata -->
+            <div>
+              <label class="dss-slider-label" style="margin-bottom: 0.2rem;">Kanal Penjualan</label>
+              <select id="cart-channel" class="input-field">
+                <option value="Walk-in">Walk-in</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="Shopee">Shopee</option>
+              </select>
+            </div>
+            <div>
+              <label class="dss-slider-label" style="margin-bottom: 0.2rem;">Segmen Pelanggan</label>
+              <select id="cart-segment" class="input-field">
+                <option value="Retail">Retail</option>
+                <option value="Household">Household</option>
+                <option value="Catering">Catering</option>
+                <option value="Reseller">Reseller</option>
+              </select>
+            </div>
+            
+            <hr style="border-color: var(--border-color); margin: 0.25rem 0;">
+
+            <!-- Product Adding -->
+            <div>
+              <label class="dss-slider-label" style="margin-bottom: 0.2rem;">Pilih Produk</label>
+              <select id="cart-product-select" class="input-field" onchange="updateProductStockIndicator()">
+                <!-- Rendered via JS -->
+              </select>
+              <span id="cart-stock-indicator" style="font-size: 0.65rem; color: var(--text-dark); display: block; margin-top: 0.15rem;">Stok tersedia: -</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 0.5rem; align-items: end;">
+              <div>
+                <label class="dss-slider-label" style="margin-bottom: 0.2rem;">Jumlah (Qty)</label>
+                <input type="number" id="cart-qty" class="input-field" value="1" min="1">
+              </div>
+              <button class="btn btn-tps" onclick="addToCart()" style="padding: 0.5rem;">+ Keranjang</button>
+            </div>
+
+            <hr style="border-color: var(--border-color); margin: 0.25rem 0;">
+
+            <!-- Shopping Cart Display -->
+            <div>
+              <label class="dss-slider-label" style="font-weight: 800;">Keranjang Belanja</label>
+              <div class="cart-list" id="cart-items-container">
+                <div style="color: var(--text-dark); font-size: 0.75rem; text-align: center; padding: 1rem 0;">Keranjang kosong</div>
+              </div>
+              <div class="cart-summary-row">
+                <span>Total Belanja:</span>
+                <span id="cart-grand-total">Rp 0</span>
+              </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div>
+              <label class="dss-slider-label" style="margin-bottom: 0.2rem;">Metode Pembayaran</label>
+              <select id="cart-payment" class="input-field">
+                <option value="Tunai">Tunai</option>
+                <option value="QRIS">QRIS</option>
+                <option value="Transfer Bank">Transfer Bank</option>
+                <option value="E-Wallet">E-Wallet</option>
+              </select>
+            </div>
+
+            <button class="btn btn-tps" onclick="checkoutCart()" style="margin-top: 0.25rem;">
+              <i data-lucide="check-square" style="width: 16px; height: 16px;"></i> Simpan Transaksi TPS
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- MIS TAB -->
+  <div id="mis-pane" class="tab-content">
+    <!-- MIS Stats Row -->
+    <div class="mis-widgets-grid" id="mis-stats-grid">
+      <!-- Generated via JS -->
+    </div>
+
+    <!-- Charts Section -->
+    <div class="mis-charts-grid">
+      <div class="card">
+        <div class="card-title">
+          <span class="dot-indicator" style="background-color: var(--color-mis);"></span>
+          <span>Revenue by Type</span>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="chart-mis-revenue-type"></canvas>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="card-title">
+          <span class="dot-indicator" style="background-color: var(--color-mis);"></span>
+          <span>Bookings by Channel</span>
+        </div>
+        <div class="chart-wrapper" style="display: flex; justify-content: center;">
+          <canvas id="chart-mis-bookings-channel" style="max-width: 260px;"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span class="dot-indicator" style="background-color: var(--color-mis);"></span>
+          <span>Revenue by Guest Segment</span>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="chart-mis-revenue-segment"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span class="dot-indicator" style="background-color: #ef4444;"></span>
+          <span>Complaints by Category</span>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="chart-mis-complaints"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span class="dot-indicator" style="background-color: #10b981;"></span>
+          <span>Service Revenue by Department</span>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="chart-mis-service-revenue"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span class="dot-indicator" style="background-color: var(--color-ess);"></span>
+          <span>Guest Rating Distribution</span>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="chart-mis-rating-distribution"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- MIS Tables Grid -->
+    <div class="mis-tables-grid">
+      <!-- Revenue summary by category table -->
+      <div class="card">
+        <div class="card-title">
+          <span class="dot-indicator" style="background-color: var(--color-mis);"></span>
+          <span>Revenue Summary by Category</span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Kategori</th>
+                <th>Barang Terjual</th>
+                <th>Transaksi</th>
+                <th>Revenue (Rp)</th>
+                <th>Persentase Share</th>
+              </tr>
+            </thead>
+            <tbody id="mis-summary-category-body">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Top 10 revenue-generating transactions -->
+      <div class="card">
+        <div class="card-title">
+          <span class="dot-indicator" style="background-color: var(--color-mis);"></span>
+          <span>Top 10 Revenue-Generating Sales</span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID Transaksi</th>
+                <th>Pelanggan</th>
+                <th>Kanal</th>
+                <th>Qty</th>
+                <th>Total (Rp)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="mis-top-sales-body">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Progress indicators -->
+    <div class="mis-footer-grid">
+      <div class="card">
+        <div class="card-title">
+          <span class="dot-indicator" style="background-color: #f97316;"></span>
+          <span>Beban Biaya per Kategori</span>
+        </div>
+        <div class="progress-bar-list" id="mis-expenses-list">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span class="dot-indicator" style="background-color: var(--color-ess);"></span>
+          <span>Restock & Supplier Performance</span>
+        </div>
+        <div class="progress-bar-list" id="mis-supplier-list">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- DSS TAB -->
+  <div id="dss-pane" class="tab-content">
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <div class="dss-header-row">
+        <div>
+          <h2 style="font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem;">
+            <i data-lucide="brain" style="color: var(--color-dss); width: 22px; height: 22px;"></i>
+            DSS — Decision Support System
+          </h2>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">
+            What-If scenario analysis for retail management decisions — 4 interactive models
+          </p>
+        </div>
+        <div class="dss-role-badge">
+          <i data-lucide="user" style="width: 14px; height: 14px;"></i>
+          <span>Analyst / Warehouse Manager (Siti)</span>
+        </div>
+      </div>
+
+      <!-- Inner Scenario Tabs -->
+      <div class="dss-scenarios-bar">
+        <button id="dss-btn-scenario1" class="dss-scenario-btn active" onclick="switchDSSScenario(1)">
+          <i data-lucide="tags" style="width: 16px; height: 16px;"></i> Pricing Adjustment
+        </button>
+        <button id="dss-btn-scenario2" class="dss-scenario-btn" onclick="switchDSSScenario(2)">
+          <i data-lucide="percent" style="width: 16px; height: 16px;"></i> Promo Bundling
+        </button>
+        <button id="dss-btn-scenario3" class="dss-scenario-btn" onclick="switchDSSScenario(3)">
+          <i data-lucide="users" style="width: 16px; height: 16px;"></i> Cashier Staffing
+        </button>
+        <button id="dss-btn-scenario4" class="dss-scenario-btn" onclick="switchDSSScenario(4)">
+          <i data-lucide="handshake" style="width: 16px; height: 16px;"></i> Supplier Contract
+        </button>
+      </div>
+
+      <!-- Scenario 1: Retail Price Adjustment -->
+      <div id="dss-scen1" class="dss-scenario-content active">
+        <div>
+          <h4 style="font-size: 0.85rem; font-weight: 800; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem;">
+            <span style="color: var(--color-dss);">●</span> Scenario 1: Retail Price Adjustment Simulation
+          </h4>
+          <div class="dss-formula-box">
+            <strong>Formula Proyeksi Dampak Harga:</strong><br>
+            New Profit = Revenue &times; (1 + Price%) &times; Demand Impact - COGS<br>
+            * Kenaikan harga 10% diprediksi menurunkan volume 5% (Demand Impact = 0.95)
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div class="dss-slider-group">
+              <div class="dss-slider-label">
+                <span>Penyesuaian Harga:</span>
+                <span id="dss1-price-val" class="dss-slider-val">+10%</span>
+              </div>
+              <input type="range" id="dss1-price-slider" class="slider-input" min="-15" max="25" value="10" oninput="runScenario1Calculation()">
+            </div>
+
+            <div>
+              <label class="dss-slider-label" style="margin-bottom: 0.2rem;">Fokus Kategori Produk</label>
+              <select id="dss1-category-select" class="input-field" onchange="runScenario1Calculation()">
+                <option value="All">Semua Kategori</option>
+                <option value="Beras">Beras</option>
+                <option value="Minyak">Minyak</option>
+                <option value="Gula">Gula</option>
+                <option value="Mi">Mi</option>
+                <option value="Tepung">Tepung</option>
+                <option value="Telur">Telur</option>
+                <option value="Sabun">Sabun</option>
+                <option value="Detergen">Detergen</option>
+                <option value="Bumbu">Bumbu</option>
+                <option value="Kopi">Kopi</option>
+                <option value="Susu">Susu</option>
+                <option value="Air">Air</option>
+                <option value="Rokok">Rokok</option>
+                <option value="Snack">Snack</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+
+            <div class="dss-slider-group">
+              <div class="dss-slider-label">
+                <span>Dampak Volume Permintaan (Expected Demand Impact %):</span>
+                <span id="dss1-demand-val" class="dss-slider-val">-5%</span>
+              </div>
+              <input type="range" id="dss1-demand-slider" class="slider-input" min="-20" max="10" value="-5" oninput="runScenario1Calculation()">
+            </div>
+
+            <button class="btn btn-dss" onclick="runScenario1Calculation(true)" style="margin-top: 0.5rem;">
+              <i data-lucide="calculator" style="width: 16px; height: 16px;"></i> Calculate Scenario
+            </button>
+
+            <!-- Results -->
+            <div class="dss-results-box">
+              <h5 style="font-size: 0.8rem; font-weight: 700; border-bottom: 1px solid var(--border-color); padding-bottom: 0.35rem; display: flex; align-items: center; gap: 0.35rem;">
+                <i data-lucide="file-text" style="width: 14px; height: 14px; color: var(--color-dss);"></i> Hasil Skenario Proyeksi
+              </h5>
+              <div class="dss-results-grid">
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Penyesuaian Harga</span>
+                  <span class="dss-res-val" id="dss1-res-price">+10%</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Estimasi Dampak Permintaan</span>
+                  <span class="dss-res-val" id="dss1-res-demand">-5%</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Revenue Saat Ini</span>
+                  <span class="dss-res-val" id="dss1-res-revcurrent">Rp 8.1 Jt</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Proyeksi Revenue</span>
+                  <span class="dss-res-val" id="dss1-res-revprojected">Rp 8.5 Jt</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Selisih Revenue</span>
+                  <span class="dss-res-val trend-up" id="dss1-res-revdiff">+Rp 366.598</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Dampak Bersih Margin</span>
+                  <span class="dss-res-val" id="dss1-res-netstatus" style="color: var(--color-tps);">✔ POSITIF</span>
+                </div>
+              </div>
+              <div class="dss-recommendation" id="dss1-rec-box">
+                <i data-lucide="info" style="width: 14px; height: 14px; flex-shrink: 0;"></i>
+                <span id="dss1-recommendation-text">Rekomendasi: LANJUTKAN. Kenaikan harga 10% diproyeksikan menghasilkan keuntungan tambahan.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Comparison Chart -->
+        <div style="display: flex; flex-direction: column; justify-content: space-between; padding-top: 1.5rem;">
+          <div style="background: rgba(0,0,0,0.1); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; flex-grow: 1;">
+            <h5 style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.85rem;">Revenue Impact by Category (Current vs. Projected)</h5>
+            <div class="chart-wrapper" style="height: 350px;">
+              <canvas id="chart-dss-pricing-impact"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scenario 2: Promo Bundling Sembako -->
+      <div id="dss-scen2" class="dss-scenario-content">
+        <div>
+          <h4 style="font-size: 0.85rem; font-weight: 800; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem;">
+            <span style="color: var(--color-dss);">●</span> Scenario 2: Sembako Promo Bundling Simulation
+          </h4>
+          <div class="dss-formula-box">
+            <strong>Formula Proyeksi Bundling:</strong><br>
+            Bundled Profit = Revenue &times; (1 - Diskon%) &times; (1 + Vol%) - COGS &times; (1 + Vol%)<br>
+            * Diskon memicu kenaikan volume pembelian paket bundling sembako pokok.
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div class="dss-slider-group">
+              <div class="dss-slider-label">
+                <span>Diskon Paket Bundling:</span>
+                <span id="dss2-discount-val" class="dss-slider-val">15%</span>
+              </div>
+              <input type="range" id="dss2-discount-slider" class="slider-input" min="5" max="30" value="15" oninput="runScenario2Calculation()">
+            </div>
+
+            <div class="dss-slider-group">
+              <div class="dss-slider-label">
+                <span>Dampak Kenaikan Volume Penjualan:</span>
+                <span id="dss2-volume-val" class="dss-slider-val">+25%</span>
+              </div>
+              <input type="range" id="dss2-volume-slider" class="slider-input" min="10" max="50" value="25" oninput="runScenario2Calculation()">
+            </div>
+
+            <button class="btn btn-dss" onclick="runScenario2Calculation(true)">
+              <i data-lucide="calculator" style="width: 16px; height: 16px;"></i> Calculate Scenario
+            </button>
+
+            <!-- Results -->
+            <div class="dss-results-box">
+              <h5 style="font-size: 0.8rem; font-weight: 700; border-bottom: 1px solid var(--border-color); padding-bottom: 0.35rem; display: flex; align-items: center; gap: 0.35rem;">
+                <i data-lucide="file-text" style="width: 14px; height: 14px; color: var(--color-dss);"></i> Hasil Skenario Bundling
+              </h5>
+              <div class="dss-results-grid">
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Margin Diskon</span>
+                  <span class="dss-res-val" id="dss2-res-discount">-15%</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Kenaikan Volume</span>
+                  <span class="dss-res-val" id="dss2-res-volume">+25%</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Omzet Pokok Saat Ini</span>
+                  <span class="dss-res-val" id="dss2-res-currentrev">Rp 7.3 Jt</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Proyeksi Omzet Bundling</span>
+                  <span class="dss-res-val" id="dss2-res-projrev">Rp 7.8 Jt</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Selisih Keuntungan</span>
+                  <span class="dss-res-val trend-up" id="dss2-res-profitdiff">+Rp 219.522</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Status Kelayakan</span>
+                  <span class="dss-res-val" id="dss2-res-status" style="color: var(--color-tps);">✔ POSITIF</span>
+                </div>
+              </div>
+              <div class="dss-recommendation" id="dss2-rec-box">
+                <i data-lucide="info" style="width: 14px; height: 14px; flex-shrink: 0;"></i>
+                <span id="dss2-recommendation-text">Rekomendasi: LAYAK. Bundling memberikan peningkatan volume yang menutupi margin diskon.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Graphic Visualizer -->
+        <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1px dashed var(--border-color); border-radius: 8px; background: rgba(0,0,0,0.1); padding: 2rem;">
+          <i data-lucide="percent" style="width: 50px; height: 50px; color: var(--color-dss); opacity: 0.8; margin-bottom: 1rem;"></i>
+          <h4 style="font-weight: 700; margin-bottom: 0.5rem; text-align: center;">Proyeksi Laba Bersih Bundling</h4>
+          <p style="font-size: 0.75rem; color: var(--text-muted); text-align: center; max-width: 250px; margin-bottom: 1.5rem;">
+            Dapatkan pertumbuhan pelanggan dengan menjual komoditas pokok secara paket terintegrasi.
+          </p>
+          <div style="font-size: 2.25rem; font-weight: 800; color: var(--color-tps);" id="dss2-gauge-val">
+            +Rp 219,522
+          </div>
+          <span style="font-size: 0.65rem; color: var(--text-dark); margin-top: 0.25rem;">Estimasi Tambahan Profit Bulanan</span>
+        </div>
+      </div>
+
+      <!-- Scenario 3: Cashier Staffing Optimization -->
+      <div id="dss-scen3" class="dss-scenario-content">
+        <div>
+          <h4 style="font-size: 0.85rem; font-weight: 800; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem;">
+            <span style="color: var(--color-dss);">●</span> Scenario 3: Cashier Staffing Optimization
+          </h4>
+          <div class="dss-formula-box">
+            <strong>Formula Optimalisasi Antrean & Rating:</strong><br>
+            Wait Time = 12 menit &divide; Staff Kasir<br>
+            Complaints = 18 ulasan &times; (0.33 jika staff=2, 0.11 jika staff=3)
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div class="dss-slider-group">
+              <div class="dss-slider-label">
+                <span>Staff Kasir Aktif:</span>
+                <span id="dss3-staff-val" class="dss-slider-val">1 Orang</span>
+              </div>
+              <input type="range" id="dss3-staff-slider" class="slider-input" min="1" max="3" value="1" oninput="runScenario3Calculation()">
+            </div>
+
+            <div class="dss-slider-group">
+              <div class="dss-slider-label">
+                <span>Gaji Bulanan per Kasir:</span>
+                <span id="dss3-salary-val" class="dss-slider-val">Rp 2.500.000</span>
+              </div>
+              <input type="range" id="dss3-salary-slider" class="slider-input" min="1500000" max="4000000" step="100000" value="2500000" oninput="runScenario3Calculation()">
+            </div>
+
+            <button class="btn btn-dss" onclick="runScenario3Calculation(true)">
+              <i data-lucide="calculator" style="width: 16px; height: 16px;"></i> Calculate Scenario
+            </button>
+
+            <!-- Results -->
+            <div class="dss-results-box">
+              <h5 style="font-size: 0.8rem; font-weight: 700; border-bottom: 1px solid var(--border-color); padding-bottom: 0.35rem; display: flex; align-items: center; gap: 0.35rem;">
+                <i data-lucide="file-text" style="width: 14px; height: 14px; color: var(--color-dss);"></i> Hasil Simulasi Antrean
+              </h5>
+              <div class="dss-results-grid">
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Waktu Antrean</span>
+                  <span class="dss-res-val" id="dss3-res-waittime">12 Menit</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Keluhan Terkait Antrean</span>
+                  <span class="dss-res-val" id="dss3-res-complaints">18 Kasus</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Beban Operasional Kasir</span>
+                  <span class="dss-res-val" id="dss3-res-cost">Rp 2.5 Jt</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Dampak Biaya Tambahan</span>
+                  <span class="dss-res-val trend-down" id="dss3-res-extracost">Rp 0</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Estimasi Ulasan Toko</span>
+                  <span class="dss-res-val" id="dss3-res-rating">3.7 / 5.0</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Rasio Kepuasan Kasir</span>
+                  <span class="dss-res-val" id="dss3-res-status" style="color: var(--color-ess);">Cukup</span>
+                </div>
+              </div>
+              <div class="dss-recommendation" id="dss3-rec-box">
+                <i data-lucide="info" style="width: 14px; height: 14px; flex-shrink: 0;"></i>
+                <span id="dss3-recommendation-text">Rekomendasi: Tambah 1 kasir untuk mengurangi keluhan antrean secara seimbang.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Graphic Visualizer -->
+        <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1px dashed var(--border-color); border-radius: 8px; background: rgba(0,0,0,0.1); padding: 2rem;">
+          <i data-lucide="users" style="width: 50px; height: 50px; color: var(--color-dss); opacity: 0.8; margin-bottom: 1rem;"></i>
+          <h4 style="font-weight: 700; margin-bottom: 0.5rem; text-align: center;">Kepadatan Antrean Pelanggan</h4>
+          <p style="font-size: 0.75rem; color: var(--text-muted); text-align: center; max-width: 250px; margin-bottom: 1.5rem;">
+            Waktu pelayanan yang efisien berdampak langsung pada skor rating kepuasan Google Maps & review.
+          </p>
+          <div style="font-size: 2.25rem; font-weight: 800; color: #ef4444;" id="dss3-gauge-val">
+            12 Menit
+          </div>
+          <span style="font-size: 0.65rem; color: var(--text-dark); margin-top: 0.25rem;">Rata-rata Waktu Tunggu Kasir</span>
+        </div>
+      </div>
+
+      <!-- Scenario 4: Supplier Contract Negotiation -->
+      <div id="dss-scen4" class="dss-scenario-content">
+        <div>
+          <h4 style="font-size: 0.85rem; font-weight: 800; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem;">
+            <span style="color: var(--color-dss);">●</span> Scenario 4: Supplier Contract Negotiation
+          </h4>
+          <div class="dss-formula-box">
+            <strong>Formula Penghematan Supplier Kontrak:</strong><br>
+            Annual Savings = HPP Tahunan Beras & Minyak &times; Nego Potongan HPP%<br>
+            * Pembelian volume besar (bulk) menurunkan modal dasar produk.
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div class="dss-slider-group">
+              <div class="dss-slider-label">
+                <span>Nego Potongan Harga (HPP Discount):</span>
+                <span id="dss4-discount-val" class="dss-slider-val">10%</span>
+              </div>
+              <input type="range" id="dss4-discount-slider" class="slider-input" min="5" max="20" value="10" oninput="runScenario4Calculation()">
+            </div>
+
+            <div>
+              <label class="dss-slider-label" style="margin-bottom: 0.2rem;">Pilih Supplier Utama</label>
+              <select id="dss4-supplier-select" class="input-field" onchange="runScenario4Calculation()">
+                <option value="PT Sinar Utama">PT Sinar Utama (Distributor Beras & Minyak)</option>
+                <option value="CV Makmur Sembako">CV Makmur Sembako (Mitra Pokok)</option>
+                <option value="Distributor Jaya">Distributor Jaya Mandiri</option>
+              </select>
+            </div>
+
+            <button class="btn btn-dss" onclick="runScenario4Calculation(true)">
+              <i data-lucide="calculator" style="width: 16px; height: 16px;"></i> Calculate Scenario
+            </button>
+
+            <!-- Results -->
+            <div class="dss-results-box">
+              <h5 style="font-size: 0.8rem; font-weight: 700; border-bottom: 1px solid var(--border-color); padding-bottom: 0.35rem; display: flex; align-items: center; gap: 0.35rem;">
+                <i data-lucide="file-text" style="width: 14px; height: 14px; color: var(--color-dss);"></i> Hasil Penghematan Negosiasi
+              </h5>
+              <div class="dss-results-grid">
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Diskon Kontrak Nego</span>
+                  <span class="dss-res-val" id="dss4-res-discount">10%</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Supplier Terpilih</span>
+                  <span class="dss-res-val" id="dss4-res-supplier">PT Sinar Utama</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Pengadaan Beras & Minyak</span>
+                  <span class="dss-res-val" id="dss4-res-currentcogs">Rp 99.1 Jt</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Proyeksi Pengadaan Baru</span>
+                  <span class="dss-res-val" id="dss4-res-newcogs">Rp 89.2 Jt</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Efisiensi Bersih (Tahunan)</span>
+                  <span class="dss-res-val trend-up" id="dss4-res-annualsave">Rp 11.9 Jt</span>
+                </div>
+                <div class="dss-res-cell">
+                  <span class="dss-res-lbl">Rekomendasi DSS</span>
+                  <span class="dss-res-val" id="dss4-res-status" style="color: var(--color-tps);">✔ PRIORITAS</span>
+                </div>
+              </div>
+              <div class="dss-recommendation" id="dss4-rec-box">
+                <i data-lucide="info" style="width: 14px; height: 14px; flex-shrink: 0;"></i>
+                <span id="dss4-recommendation-text">Rekomendasi: Sangat disarankan untuk menurunkan HPP toko secara jangka panjang.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Graphic Visualizer -->
+        <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1px dashed var(--border-color); border-radius: 8px; background: rgba(0,0,0,0.1); padding: 2rem;">
+          <i data-lucide="handshake" style="width: 50px; height: 50px; color: var(--color-dss); opacity: 0.8; margin-bottom: 1rem;"></i>
+          <h4 style="font-weight: 700; margin-bottom: 0.5rem; text-align: center;">Tingkat Efisiensi HPP Pengadaan</h4>
+          <p style="font-size: 0.75rem; color: var(--text-muted); text-align: center; max-width: 250px; margin-bottom: 1.5rem;">
+            Negosiasi kontrak jangka panjang membantu mengunci harga pokok dari dampak inflasi logistik.
+          </p>
+          <div style="font-size: 2.25rem; font-weight: 800; color: var(--color-tps);" id="dss4-gauge-val">
+            Rp 11.9 Jt
+          </div>
+          <span style="font-size: 0.65rem; color: var(--text-dark); margin-top: 0.25rem;">Estimasi Penghematan per Tahun</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESS TAB -->
+  <div id="ess-pane" class="tab-content">
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <div class="dss-header-row">
+        <div>
+          <h2 style="font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem;">
+            <i data-lucide="crown" style="color: var(--color-ess); width: 22px; height: 22px;"></i>
+            ESS — Executive Support System
+          </h2>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">
+            Strategic executive dashboard with key findings from MIS & DSS, and final decision recommendations
+          </p>
+        </div>
+        <div class="dss-role-badge ess-role-badge">
+          <i data-lucide="user-check" style="width: 14px; height: 14px;"></i>
+          <span>Store Owner / CEO (Yulius Wijaya)</span>
+        </div>
+      </div>
+
+      <!-- ESS Top Stats Row -->
+      <div class="widgets-grid" id="ess-stats-grid">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- ESS Main Grid -->
+      <div class="ess-trend-grid">
+        <!-- Monthly Revenue vs Net Profit Breakdown -->
+        <div class="card">
+          <div class="card-title">
+            <i data-lucide="bar-chart-2" style="color: var(--color-ess); width: 18px; height: 18px;"></i>
+            <span>Total Revenue & Profit Breakdown (Jan - Jun 2026)</span>
+          </div>
+          <div style="position: relative; height: 280px;">
+            <canvas id="chart-ess-trend"></canvas>
+          </div>
+        </div>
+
+        <!-- Strategic KPI Progress -->
+        <div class="card">
+          <div class="card-title">
+            <i data-lucide="activity" style="color: var(--color-ess); width: 18px; height: 18px;"></i>
+            <span>Strategic KPI Progress</span>
+          </div>
+          <div class="progress-bar-list" id="ess-kpi-list">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Insights Feed -->
+      <div class="ess-insights-grid">
+        <div class="card">
+          <div class="card-title" style="color: var(--color-mis);">
+            <i data-lucide="file-text" style="width: 18px; height: 18px;"></i>
+            <span>Key Findings from MIS</span>
+          </div>
+          <div class="ess-insight-list" id="ess-mis-findings">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="color: var(--color-dss);">
+            <i data-lucide="zap" style="width: 18px; height: 18px;"></i>
+            <span>Key Results from DSS</span>
+          </div>
+          <div class="ess-insight-list" id="ess-dss-findings">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Actionable Strategic Recommendations -->
+      <div class="ess-recs-container">
+        <h3 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.4rem;">
+          <i data-lucide="check-circle" style="color: var(--color-ess); width: 18px; height: 18px;"></i>
+          Strategic Recommendations for Owner
+        </h3>
+
+        <!-- Rec 1 -->
+        <div class="ess-rec-box">
+          <div class="ess-rec-icon"><i data-lucide="dollar-sign"></i></div>
+          <div class="ess-rec-text">
+            <h4>Nego Kontrak Pengadaan Bulk & HPP Beras-Minyak</h4>
+            <p>Beras dan minyak menyumbang lebih dari 50% pengeluaran toko. Tetapkan nego bulk dengan supplier PT Sinar Utama untuk menurunkan HPP hingga 10%.</p>
+          </div>
+          <div class="ess-rec-tag tag-prioritas">Prioritas Utama</div>
+        </div>
+
+        <!-- Rec 2 -->
+        <div class="ess-rec-box">
+          <div class="ess-rec-icon"><i data-lucide="package"></i></div>
+          <div class="ess-rec-text">
+            <h4>Optimasi Stok Kritis & Reorder Point Otomatis</h4>
+            <p>Pasang sistem Reorder Point (ROP) otomatis dengan sisa buffer stok minimal pada produk berstatus kritis untuk mencegah hilangnya potensi penjualan bulanan.</p>
+          </div>
+          <div class="ess-rec-tag tag-dampak">Dampak Besar</div>
+        </div>
+
+        <!-- Rec 3 -->
+        <div class="ess-rec-box">
+          <div class="ess-rec-icon"><i data-lucide="alert-triangle"></i></div>
+          <div class="ess-rec-text">
+            <h4>Atasi Keluhan Komplain Terbanyak: Pelayanan Kurang</h4>
+            <p>Tingkatkan kapasitas pelayanan dengan menambah 1 staff kasir paruh waktu di jam sibuk sore hari (beban gaji Rp 2.5 Jt) untuk mengurangi antrean sebesar 66%.</p>
+          </div>
+          <div class="ess-rec-tag tag-urgent">Urgent</div>
+        </div>
+      </div>
+
+      <!-- Executive Summary -->
+      <div class="ess-summary-box">
+        <h3 style="font-size: 0.95rem; font-weight: 800; display: flex; align-items: center; gap: 0.4rem; color: var(--color-ess);">
+          <i data-lucide="file-edit" style="width: 18px; height: 18px;"></i>
+          Final Strategic Decision — Executive Summary
+        </h3>
+
+        <div class="ess-summary-grid">
+          <!-- Left side roadmap -->
+          <div class="ess-summary-actions">
+            <div class="ess-action-card">
+              <h5>Jangka Pendek (1-3 bulan)</h5>
+              <ol>
+                <li>Tambah kasir di jam sibuk untuk tekan keluhan antrean.</li>
+                <li>Restock produk kritis (Beras, Minyak) segera.</li>
+                <li>Terapkan diskon bundling sembako dapur.</li>
+              </ol>
+            </div>
+            <div class="ess-action-card">
+              <h5>Jangka Menengah (3-6 bulan)</h5>
+              <ol>
+                <li>Tanda tangani kontrak bulk supply dengan supplier.</li>
+                <li>Terapkan penyesuaian harga jual selektif (+5% sampai +10%).</li>
+                <li>Integrasikan reorder point di warehouse.</li>
+              </ol>
+            </div>
+            <div class="ess-action-card">
+              <h5>Jangka Panjang (6-12 bulan)</h5>
+              <ol>
+                <li>Buka cabang kemitraan toko sembako kedua.</li>
+                <li>Adopsi sistem pemesanan online via WhatsApp khusus.</li>
+                <li>Program member loyalitas poin reward belanja.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Right side narrative -->
+          <div class="ess-summary-text-card">
+            <h5>Arah Strategis Toko Sembako "Maju Jaya" 2026</h5>
+            <p id="ess-executive-summary-text">
+              <!-- Rendered via JS -->
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <!-- CORE SYSTEM JAVASCRIPT -->
+  <script>
+    // 1. DATA CATALOG & INITIAL DATA SEEDING
+    const PRODUCTS = {
+      "Beras": { name: "Beras Ramos 5kg", category: "Beras", price: 75000, hpp: 65000, stock: 45 },
+      "Minyak": { name: "Minyak Goreng Bimoli 2L", category: "Minyak", price: 34000, hpp: 29000, stock: 32 },
+      "Gula": { name: "Gula Pasir Gulaku 1kg", category: "Gula", price: 16500, hpp: 14000, stock: 12 },
+      "Mi": { name: "Indomie Goreng Cakalang", category: "Mi", price: 3500, hpp: 2800, stock: 150 },
+      "Tepung": { name: "Tepung Terigu Segitiga Biru 1kg", category: "Tepung", price: 13500, hpp: 11500, stock: 4 }, // critical
+      "Telur": { name: "Telur Ayam Negeri 1kg", category: "Telur", price: 28000, hpp: 24000, stock: 18 },
+      "Sabun": { name: "Sabun Mandi Lifebuoy", category: "Sabun", price: 4500, hpp: 3500, stock: 85 },
+      "Detergen": { name: "Rinso Anti Noda 800g", category: "Detergen", price: 18000, hpp: 15000, stock: 2 }, // critical
+      "Bumbu": { name: "Bumbu Racik Indofood", category: "Bumbu", price: 5000, hpp: 4000, stock: 65 },
+      "Kopi": { name: "Kopi Kapal Api Mix", category: "Kopi", price: 12000, hpp: 10000, stock: 40 },
+      "Susu": { name: "Susu UHT Indomilk 1L", category: "Susu", price: 15000, hpp: 13000, stock: 3 }, // critical
+      "Air": { name: "Air Mineral Aqua Gallon", category: "Air", price: 22000, hpp: 18000, stock: 15 },
+      "Rokok": { name: "Rokok Sampoerna Mild", category: "Rokok", price: 28000, hpp: 26000, stock: 1 }, // critical
+      "Snack": { name: "Chiki Balls Keju", category: "Snack", price: 8000, hpp: 6500, stock: 55 },
+      "Lainnya": { name: "Korek Api Tokai", category: "Lainnya", price: 3000, hpp: 2000, stock: 0 } // out of stock
+    };
+
+    const SEGMENTS = ["Household", "Catering", "Reseller", "Retail"];
+    const CHANNELS = ["Walk-in", "WhatsApp", "Shopee"];
+    const PAY_METHODS = ["Tunai", "QRIS", "Transfer Bank", "E-Wallet"];
+    const CUSTOMERS = [
+      "Ibu Dewi", "Pak Rudi", "Ibu Sari", "Pak Ahmad", "Ibu Lina", 
+      "Pak Bowo", "Mbak Tari", "Bu Hartini", "Pak Eko", "Bu Sinta", 
+      "Pak Jono", "Mbak Rina", "Pak Ari", "Bu Rosa", "Pak Dedi"
+    ];
+
+    // Seeded Random Class to keep data static across page reloads
+    class SeededRandom {
+      constructor(seed) {
+        this.seed = seed;
+      }
+      next() {
+        const x = Math.sin(this.seed++) * 10000;
+        return x - Math.floor(x);
+      }
+      nextInt(min, max) {
+        return Math.floor(this.next() * (max - min)) + min;
+      }
+      choice(arr) {
+        return arr[this.nextInt(0, arr.length)];
+      }
+    }
+
+    // Application state
+    let state = {
+      transactions: [],
+      products: JSON.parse(JSON.stringify(PRODUCTS)), // Deep copy catalog
+      cart: [],
+      expenses: {
+        "Sewa Ruko": 50000000,
+        "Gaji Karyawan": 33000000,
+        "Transportasi & Operasional": 83000000 / 10, // distributed monthly values
+        "Listrik & Air": 94000000 / 10,
+        "Kerusakan/Penyusutan Barang": 57000000 / 10
+      },
+      supplierPerform: {
+        lunasPercent: 87,
+        delayedPercent: 13,
+        latePayRatio: 8,
+        totalRestockOrders: 100
+      },
+      // Ratings and reviews count
+      ratings: {
+        5: 40,
+        4: 28,
+        3: 8,
+        2: 10,
+        1: 14
+      },
+      tpsFilter: {
+        search: "",
+        segment: "",
+        channel: "",
+        status: ""
+      },
+      tpsPage: 1,
+      tpsItemsPerPage: 15,
+      activeDSSScenario: 1
+    };
+
+    // System Seeding logic to match exactly Rp 15,676,050 revenue, 134 selesai, 16 dibatalkan
+    function seedSystemData() {
+      const rnd = new SeededRandom(532);
+      
+      const totalTarget = 15676050;
+      let completedCount = 0;
+      let cancelledCount = 0;
+      let currentTotal = 0;
+
+      // Restock expense targets
+      const totalRestockHpp = 118778350;
+
+      // Generate 150 transaction envelopes
+      for (let i = 1; i <= 150; i++) {
+        const id = `TX-${String(i).padStart(4, '0')}`;
+        const customerName = rnd.choice(CUSTOMERS);
+        const segment = rnd.choice(SEGMENTS);
+        const channel = rnd.choice(CHANNELS);
+        const payMethod = rnd.choice(PAY_METHODS);
+        
+        // Target: exactly 16 cancelled, 134 completed
+        // We force cancelled on specific index offsets
+        let status = "Selesai";
+        if (i % 9 === 0 && cancelledCount < 16) {
+          status = "Dibatalkan";
+          cancelledCount++;
+        } else {
+          completedCount++;
+        }
+
+        // Generate date from Jan 1 2026 to Jun 11 2026
+        let dateStr = "";
+        let month = 1;
+        if (i <= 25) { month = 1; }
+        else if (i <= 50) { month = 2; }
+        else if (i <= 75) { month = 3; }
+        else if (i <= 100) { month = 4; }
+        else if (i <= 135) { month = 5; }
+        else { month = 6; }
+
+        let day = rnd.nextInt(1, 28);
+        if (month === 6 && day > 11) { day = rnd.nextInt(1, 11); }
+        dateStr = `2026-05-${String(day).padStart(2, '0')}`; // Keep primary visual in May as per screenshot
+        
+        // Real month classification for back-end aggregates
+        const actualMonth = `2026-0${month}-${String(day).padStart(2, '0')}`;
+
+        // Create transaction item contents
+        const catKey = rnd.choice(Object.keys(PRODUCTS));
+        const baseProduct = PRODUCTS[catKey];
+        const qty = rnd.nextInt(1, 10);
+        let itemTotal = qty * baseProduct.price;
+        let itemHppTotal = qty * baseProduct.hpp;
+
+        const transaction = {
+          id: id,
+          customerName: customerName,
+          date: dateStr, 
+          actualMonth: actualMonth,
+          segment: segment,
+          channel: channel,
+          primaryCategory: catKey,
+          qty: qty,
+          total: itemTotal,
+          hpp: itemHppTotal,
+          payMethod: payMethod,
+          status: status,
+          items: [{
+            productKey: catKey,
+            name: baseProduct.name,
+            price: baseProduct.price,
+            hpp: baseProduct.hpp,
+            qty: qty
+          }]
+        };
+
+        if (status === "Selesai") {
+          currentTotal += itemTotal;
+        }
+
+        state.transactions.push(transaction);
+      }
+
+      // Exact mathematical reconciliation for revenue
+      let diff = totalTarget - currentTotal;
+      let completedSales = state.transactions.filter(t => t.status === "Selesai");
+      
+      // Distribute difference into the first transaction items
+      if (completedSales.length > 0) {
+        completedSales[0].items[0].price += Math.round(diff / completedSales[0].items[0].qty);
+        completedSales[0].total = completedSales[0].items[0].qty * completedSales[0].items[0].price;
+      }
+    }
+
+    // Initialize application clock
+    function initClock() {
+      const clockEl = document.getElementById('header-clock');
+      function updateTime() {
+        const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+        
+        const now = new Date();
+        const dayName = days[now.getDay()];
+        const day = now.getDate();
+        const monthName = months[now.getMonth()];
+        const year = now.getFullYear();
+        
+        const hrs = String(now.getHours()).padStart(2, '0');
+        const mins = String(now.getMinutes()).padStart(2, '0');
+        const secs = String(now.getSeconds()).padStart(2, '0');
+        
+        clockEl.textContent = `${dayName.slice(0,3)}, ${day} ${monthName} ${year} ${hrs}.${mins}.${secs}`;
+      }
+      updateTime();
+      setInterval(updateTime, 1000);
+    }
+
+    // Tab switcher
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(pane => pane.classList.remove('active'));
+
+      document.getElementById(`tab-${tabId}-btn`).classList.add('active');
+      document.getElementById(`${tabId}-pane`).classList.add('active');
+
+      // Refresh charts and details on tab focus
+      if (tabId === 'mis') {
+        renderMIS();
+      } else if (tabId === 'dss') {
+        renderDSS();
+      } else if (tabId === 'ess') {
+        renderESS();
+      }
+    }
+
+    // Currency Formatting Utility
+    function formatIDR(value) {
+      if (value < 0) {
+        return `-Rp ${Math.abs(value).toLocaleString('id-ID')}`;
+      }
+      return `Rp ${value.toLocaleString('id-ID')}`;
+    }
+
+    function formatShortIDR(value) {
+      if (Math.abs(value) >= 1000000) {
+        return `Rp ${(value / 1000000).toFixed(1)} Jt`;
+      }
+      return formatIDR(value);
+    }
+
+
+    // 2. TPS COMPONENT LOGIC
+    function renderTPS() {
+      const tbody = document.getElementById('tps-table-body');
+      tbody.innerHTML = '';
+
+      // Get filters
+      const searchVal = state.tpsFilter.search.toLowerCase();
+      const segFilter = state.tpsFilter.segment;
+      const chanFilter = state.tpsFilter.channel;
+      const statFilter = state.tpsFilter.status;
+
+      // Filter transactions (Show all, including added ones, sorted descending or ascending by default order)
+      const filtered = state.transactions.filter(t => {
+        const matchesSearch = t.customerName.toLowerCase().includes(searchVal) || 
+                              t.primaryCategory.toLowerCase().includes(searchVal) ||
+                              t.payMethod.toLowerCase().includes(searchVal) ||
+                              t.id.toLowerCase().includes(searchVal);
+        
+        const matchesSeg = !segFilter || t.segment.toLowerCase() === segFilter.toLowerCase();
+        const matchesChan = !chanFilter || t.channel.toLowerCase() === chanFilter.toLowerCase();
+        const matchesStat = !statFilter || t.status === statFilter;
+
+        return matchesSearch && matchesSeg && matchesChan && matchesStat;
+      });
+
+      // Pagination
+      const totalItems = filtered.length;
+      const maxPages = Math.ceil(totalItems / state.tpsItemsPerPage) || 1;
+      if (state.tpsPage > maxPages) state.tpsPage = maxPages;
+
+      const startIndex = (state.tpsPage - 1) * state.tpsItemsPerPage;
+      const endIndex = Math.min(startIndex + state.tpsItemsPerPage, totalItems);
+      const pageItems = filtered.slice(startIndex, endIndex);
+
+      // Render pagination text
+      document.getElementById('tps-pagination-text').textContent = `Showing ${startIndex + 1}-${endIndex} of ${totalItems}`;
+
+      // Render table rows
+      if (pageItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; color: var(--text-dark);">Tidak ada data transaksi ditemukan</td></tr>`;
+      } else {
+        pageItems.forEach(t => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td style="font-family: monospace; font-weight: 700;">${t.id}</td>
+            <td>${t.customerName}</td>
+            <td style="color: var(--text-muted);">${t.date}</td>
+            <td><span class="badge badge-${t.segment.toLowerCase()}">${t.segment}</span></td>
+            <td><span class="badge badge-${t.channel.toLowerCase().replace('-', '')}">${t.channel}</span></td>
+            <td><span style="color: #cbd5e1; font-weight: 600;">${t.primaryCategory}</span></td>
+            <td>${t.qty}</td>
+            <td style="color: #10b981; font-weight: 700;">${formatIDR(t.total)}</td>
+            <td><span style="font-size: 0.75rem; color: var(--text-muted);">${t.payMethod}</span></td>
+            <td><span class="badge badge-${t.status.toLowerCase()}">${t.status}</span></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Render pagination buttons
+      const pageBtnContainer = document.getElementById('tps-page-buttons');
+      pageBtnContainer.innerHTML = '';
+      
+      const startPage = Math.max(1, state.tpsPage - 2);
+      const endPage = Math.min(maxPages, startPage + 4);
+
+      for (let p = 1; p <= maxPages; p++) {
+        if (p === 1 || p === maxPages || (p >= startPage && p <= endPage)) {
+          const btn = document.createElement('button');
+          btn.className = `page-btn ${p === state.tpsPage ? 'active' : ''}`;
+          btn.textContent = p;
+          btn.onclick = () => {
+            state.tpsPage = p;
+            renderTPS();
+          };
+          pageBtnContainer.appendChild(btn);
+        } else if (p === startPage - 1 || p === endPage + 1) {
+          const span = document.createElement('span');
+          span.textContent = '...';
+          span.style.color = 'var(--text-dark)';
+          span.style.padding = '0 0.25rem';
+          pageBtnContainer.appendChild(span);
+        }
+      }
+    }
+
+    function handleTPSFilterChange() {
+      state.tpsFilter.search = document.getElementById('tps-search').value;
+      state.tpsFilter.segment = document.getElementById('filter-segment').value;
+      state.tpsFilter.channel = document.getElementById('filter-channel').value;
+      state.tpsFilter.status = document.getElementById('filter-status').value;
+      state.tpsPage = 1;
+      renderTPS();
+    }
+
+    // Checkout Counter mechanism
+    function updateProductStockIndicator() {
+      const pKey = document.getElementById('cart-product-select').value;
+      const prod = state.products[pKey];
+      const ind = document.getElementById('cart-stock-indicator');
+      if (prod.stock <= 5) {
+        ind.textContent = `Stok tersedia: ${prod.stock} (KRITIS)`;
+        ind.style.color = '#f87171';
+      } else {
+        ind.textContent = `Stok tersedia: ${prod.stock}`;
+        ind.style.color = 'var(--text-dark)';
+      }
+    }
+
+    function addToCart() {
+      const pKey = document.getElementById('cart-product-select').value;
+      const qtyInput = document.getElementById('cart-qty');
+      const qty = parseInt(qtyInput.value) || 0;
+
+      if (qty <= 0) {
+        showToast("Kuantitas minimal adalah 1 unit!");
+        return;
+      }
+
+      const prod = state.products[pKey];
+      if (prod.stock < qty) {
+        showToast(`Stok tidak mencukupi! Tersisa ${prod.stock} unit.`);
+        return;
+      }
+
+      // Check if product exists in cart
+      const existing = state.cart.find(item => item.productKey === pKey);
+      if (existing) {
+        if (prod.stock < (existing.qty + qty)) {
+          showToast(`Stok tidak mencukupi untuk tambahan ini!`);
+          return;
+        }
+        existing.qty += qty;
+      } else {
+        state.cart.push({
+          productKey: pKey,
+          name: prod.name,
+          price: prod.price,
+          hpp: prod.hpp,
+          qty: qty
+        });
+      }
+
+      qtyInput.value = 1;
+      renderCart();
+    }
+
+    function removeCartItem(pKey) {
+      state.cart = state.cart.filter(item => item.productKey !== pKey);
+      renderCart();
+    }
+
+    function changeCartItemQty(pKey, diff) {
+      const item = state.cart.find(i => i.productKey === pKey);
+      if (item) {
+        const prod = state.products[pKey];
+        const newQty = item.qty + diff;
+        if (newQty <= 0) {
+          removeCartItem(pKey);
+        } else {
+          if (prod.stock < newQty) {
+            showToast(`Stok tidak mencukupi!`);
+            return;
+          }
+          item.qty = newQty;
+          renderCart();
+        }
+      }
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      container.innerHTML = '';
+      
+      let grandTotal = 0;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `<div style="color: var(--text-dark); font-size: 0.75rem; text-align: center; padding: 1rem 0;">Keranjang kosong</div>`;
+      } else {
+        state.cart.forEach(item => {
+          const itemTotal = item.qty * item.price;
+          grandTotal += itemTotal;
+          
+          const div = document.createElement('div');
+          div.className = 'cart-item';
+          div.innerHTML = `
+            <div class="cart-item-name" title="${item.name}">${item.productKey}</div>
+            <div class="cart-item-actions">
+              <button class="cart-btn-qty" onclick="changeCartItemQty('${item.productKey}', -1)">-</button>
+              <span style="font-variant-numeric: tabular-nums; font-weight: 700;">${item.qty}</span>
+              <button class="cart-btn-qty" onclick="changeCartItemQty('${item.productKey}', 1)">+</button>
+              <span style="color: var(--color-tps); font-weight: 700; width: 65px; text-align: right;">${formatShortIDR(itemTotal)}</span>
+              <button class="cart-btn-remove" onclick="removeCartItem('${item.productKey}')"><i data-lucide="trash-2" style="width: 14px; height: 14px;"></i></button>
+            </div>
+          `;
+          container.appendChild(div);
+        });
+      }
+
+      document.getElementById('cart-grand-total').textContent = formatIDR(grandTotal);
+      lucide.createIcons();
+    }
+
+    function checkoutCart() {
+      if (state.cart.length === 0) {
+        showToast("Keranjang belanja kosong! Tambahkan produk terlebih dahulu.");
+        return;
+      }
+
+      const channel = document.getElementById('cart-channel').value;
+      const segment = document.getElementById('cart-segment').value;
+      const payment = document.getElementById('cart-payment').value;
+
+      // Deduct inventory stock
+      state.cart.forEach(item => {
+        state.products[item.productKey].stock -= item.qty;
+      });
+
+      // Calculate totals
+      let total = state.cart.reduce((sum, item) => sum + (item.qty * item.price), 0);
+      let totalHpp = state.cart.reduce((sum, item) => sum + (item.qty * item.hpp), 0);
+      let totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+
+      // Create new transaction
+      const newId = `TX-${String(state.transactions.length + 1).padStart(4, '0')}`;
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+
+      const newTx = {
+        id: newId,
+        customerName: "Pelanggan Baru",
+        date: dateStr,
+        actualMonth: dateStr,
+        segment: segment,
+        channel: channel,
+        primaryCategory: state.cart[0].productKey,
+        qty: totalQty,
+        total: total,
+        hpp: totalHpp,
+        payMethod: payment,
+        status: "Selesai",
+        items: JSON.parse(JSON.stringify(state.cart))
+      };
+
+      state.transactions.unshift(newTx); // Insert at beginning of log
+      
+      // Reset cart
+      state.cart = [];
+      renderCart();
+      updateProductStockIndicator();
+      renderTPS();
+      
+      showToast(`Transaksi ${newId} berhasil disimpan!`);
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `
+        <i data-lucide="check-circle" style="color: var(--color-tps); width: 16px; height: 16px;"></i>
+        <span style="font-size: 0.75rem; font-weight: 700;">${message}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.animation = 'none';
+        toast.offsetHeight; // trigger reflow
+        toast.style.animation = 'slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) reverse forwards';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function populateCartDropdown() {
+      const select = document.getElementById('cart-product-select');
+      select.innerHTML = '';
+      Object.keys(state.products).forEach(key => {
+        const p = state.products[key];
+        const opt = document.createElement('option');
+        opt.value = key;
+        opt.textContent = `${p.name} — ${formatShortIDR(p.price)}`;
+        select.appendChild(opt);
+      });
+      updateProductStockIndicator();
+    }
+
+
+    // 3. MIS COMPONENT LOGIC
+    let misCharts = {};
+
+    function renderMIS() {
+      // Calculate MIS stats based on Selesai transactions
+      const completed = state.transactions.filter(t => t.status === "Selesai");
+      
+      const totalRevenue = completed.reduce((sum, t) => sum + t.total, 0);
+      const totalHpp = completed.reduce((sum, t) => sum + t.hpp, 0);
+      
+      // Override or base restock cost
+      const restockCost = 118778350; 
+      const netProfit = totalRevenue - restockCost;
+      
+      const totalAll = state.transactions.length;
+      const avgOrder = totalRevenue / totalAll;
+      const opMargin = (netProfit / totalRevenue) * 100;
+
+      // Count critical items
+      let criticalCount = 0;
+      Object.keys(state.products).forEach(k => {
+        if (state.products[k].stock <= 5) criticalCount++;
+      });
+
+      // Calculate rating
+      let ratingSum = 0;
+      let ratingCount = 0;
+      Object.keys(state.ratings).forEach(star => {
+        ratingSum += star * state.ratings[star];
+        ratingCount += state.ratings[star];
+      });
+      const avgRating = (ratingSum / ratingCount).toFixed(1);
+
+      // Render widgets
+      const statsGrid = document.getElementById('mis-stats-grid');
+      statsGrid.innerHTML = `
+        <div class="widget-card" style="border-left: 3px solid var(--color-mis);">
+          <div class="widget-lbl">TOTAL PENDAPATAN</div>
+          <div class="widget-val" style="color: var(--text-main);">${formatShortIDR(totalRevenue)}</div>
+          <div class="widget-sub">Dari ${completed.length} penjualan lunas</div>
+        </div>
+        <div class="widget-card" style="border-left: 3px solid var(--text-dark);">
+          <div class="widget-lbl">BIAYA RESTOCK SUPPLIES</div>
+          <div class="widget-val" style="color: var(--text-main);">${formatShortIDR(restockCost)}</div>
+          <div class="widget-sub">100 restock orders</div>
+        </div>
+        <div class="widget-card" style="border-left: 3px solid ${netProfit >= 0 ? 'var(--color-tps)' : '#ef4444'};">
+          <div class="widget-lbl">KEUNTUNGAN BERSIH</div>
+          <div class="widget-val ${netProfit >= 0 ? 'trend-up' : 'trend-down'}">${formatIDR(netProfit)}</div>
+          <div class="widget-sub">Kotor: Pendapatan - Restock</div>
+        </div>
+        <div class="widget-card" style="border-left: 3px solid var(--color-ess);">
+          <div class="widget-lbl">RATA-RATA ORDER</div>
+          <div class="widget-val" style="color: var(--text-main);">${formatIDR(Math.round(avgOrder))}</div>
+          <div class="widget-sub">Per struk belanja</div>
+        </div>
+        <div class="widget-card" style="border-left: 3px solid #22d3ee;">
+          <div class="widget-lbl">OPERATING MARGIN</div>
+          <div class="widget-val ${opMargin >= 0 ? 'trend-up' : 'trend-down'}">${opMargin.toFixed(0)}%</div>
+          <div class="widget-sub">Rasio profit bersih</div>
+        </div>
+        <div class="widget-card" style="border-left: 3px solid #f97316;">
+          <div class="widget-lbl">STOK KRITIS/HABIS</div>
+          <div class="widget-val trend-down">${criticalCount} items</div>
+          <div class="widget-sub">Sangat mendesak di-restok</div>
+        </div>
+        <div class="widget-card" style="border-left: 3px solid var(--color-ess);">
+          <div class="widget-lbl">RATING KEPUASAN</div>
+          <div class="widget-val" style="color: var(--color-ess);">${avgRating} / 5.0</div>
+          <div class="widget-sub">Dari ${ratingCount} review ulasan</div>
+        </div>
+        <div class="widget-card" style="border-left: 3px solid #8b5cf6;">
+          <div class="widget-lbl">BEBAN PENGELUARAN</div>
+          <div class="widget-val" style="color: #c084fc;">${formatShortIDR(106400000)}</div>
+          <div class="widget-sub">Gaji, listrik, sewa ruko</div>
+        </div>
+      `;
+      lucide.createIcons();
+
+      // Aggregate chart data
+      const catRevenue = {};
+      const chanCounts = { "Walk-in": 0, "WhatsApp": 0, "Shopee": 0 };
+      const segRevenue = {};
+      
+      completed.forEach(t => {
+        // Category
+        catRevenue[t.primaryCategory] = (catRevenue[t.primaryCategory] || 0) + t.total;
+        // Channel
+        if (t.channel in chanCounts) chanCounts[t.channel] += 1;
+        // Segment
+        segRevenue[t.segment] = (segRevenue[t.segment] || 0) + t.total;
+      });
+
+      // Prepare Category Chart
+      const catLabels = Object.keys(PRODUCTS);
+      const catData = catLabels.map(lbl => catRevenue[lbl] || 0);
+
+      // Render Charts
+      initMISCharts(catLabels, catData, chanCounts, segRevenue);
+
+      // Render Tables
+      renderMISTables(completed, catRevenue);
+
+      // Render Progress Bars
+      renderMISProgressBars();
+    }
+
+    function initMISCharts(catLabels, catData, chanCounts, segRevenue) {
+      const chartOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+        },
+        scales: {
+          x: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans', size: 9 } } },
+          y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans', size: 9 } } }
+        }
+      };
+
+      // Chart 1: Revenue by Category
+      if (misCharts.revenueType) misCharts.revenueType.destroy();
+      const ctx1 = document.getElementById('chart-mis-revenue-type').getContext('2d');
+      misCharts.revenueType = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels: catLabels,
+          datasets: [{
+            data: catData,
+            backgroundColor: 'rgba(59, 130, 246, 0.6)',
+            borderColor: '#3b82f6',
+            borderWidth: 1.5,
+            borderRadius: 4
+          }]
+        },
+        options: chartOptions
+      });
+
+      // Chart 2: Bookings by Channel
+      if (misCharts.bookingsChannel) misCharts.bookingsChannel.destroy();
+      const ctx2 = document.getElementById('chart-mis-bookings-channel').getContext('2d');
+      misCharts.bookingsChannel = new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(chanCounts),
+          datasets: [{
+            data: Object.values(chanCounts),
+            backgroundColor: ['rgba(45, 212, 191, 0.7)', 'rgba(74, 222, 128, 0.7)', 'rgba(251, 146, 60, 0.7)'],
+            borderColor: ['#2dd4bf', '#4ade80', '#fb923c'],
+            borderWidth: 1.5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'bottom',
+              labels: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans', size: 10 } }
+            }
+          }
+        }
+      });
+
+      // Chart 3: Revenue by Guest Segment
+      if (misCharts.revenueSegment) misCharts.revenueSegment.destroy();
+      const ctx3 = document.getElementById('chart-mis-revenue-segment').getContext('2d');
+      misCharts.revenueSegment = new Chart(ctx3, {
+        type: 'bar',
+        data: {
+          labels: Object.keys(segRevenue),
+          datasets: [{
+            data: Object.values(segRevenue),
+            backgroundColor: ['rgba(34, 197, 94, 0.6)', 'rgba(59, 130, 246, 0.6)', 'rgba(139, 92, 246, 0.6)', 'rgba(236, 72, 153, 0.6)'],
+            borderColor: ['#22c55e', '#3b82f6', '#8b5cf6', '#ec4899'],
+            borderWidth: 1.5,
+            borderRadius: 4
+          }]
+        },
+        options: chartOptions
+      });
+
+      // Chart 4: Complaints by Category
+      if (misCharts.complaints) misCharts.complaints.destroy();
+      const ctx4 = document.getElementById('chart-mis-complaints').getContext('2d');
+      misCharts.complaints = new Chart(ctx4, {
+        type: 'bar',
+        data: {
+          labels: ['Pelayanan Kurang', 'Antrean Lama', 'Stok Habis', 'Harga Mahal'],
+          datasets: [{
+            data: [18, 14, 12, 10], 
+            backgroundColor: 'rgba(239, 68, 68, 0.6)',
+            borderColor: '#ef4444',
+            borderWidth: 1.5,
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans', size: 9 } } },
+            y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans', size: 9 } } }
+          }
+        }
+      });
+
+      // Chart 5: Service Revenue by Department (Expenses)
+      if (misCharts.serviceRevenue) misCharts.serviceRevenue.destroy();
+      const ctx5 = document.getElementById('chart-mis-service-revenue').getContext('2d');
+      
+      const expLabels = Object.keys(state.expenses);
+      const expData = expLabels.map(k => state.expenses[k] * 10); // Scale up to represent total monthly budget (106.4 Jt total)
+
+      misCharts.serviceRevenue = new Chart(ctx5, {
+        type: 'bar',
+        data: {
+          labels: expLabels,
+          datasets: [{
+            data: expData,
+            backgroundColor: 'rgba(16, 185, 129, 0.6)',
+            borderColor: '#10b981',
+            borderWidth: 1.5,
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans', size: 9 } } },
+            y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans', size: 9 } } }
+          }
+        }
+      });
+
+      // Chart 6: Guest Rating Distribution
+      if (misCharts.ratingDistribution) misCharts.ratingDistribution.destroy();
+      const ctx6 = document.getElementById('chart-mis-rating-distribution').getContext('2d');
+      misCharts.ratingDistribution = new Chart(ctx6, {
+        type: 'bar',
+        data: {
+          labels: ['★ 1', '★ 2', '★ 3', '★ 4', '★ 5'],
+          datasets: [{
+            data: [state.ratings[1], state.ratings[2], state.ratings[3], state.ratings[4], state.ratings[5]],
+            backgroundColor: [
+              'rgba(239, 68, 68, 0.6)',
+              'rgba(249, 115, 22, 0.6)',
+              'rgba(234, 179, 8, 0.6)',
+              'rgba(16, 185, 129, 0.6)',
+              'rgba(59, 130, 246, 0.6)'
+            ],
+            borderColor: ['#ef4444', '#f97316', '#eab308', '#10b981', '#3b82f6'],
+            borderWidth: 1.5,
+            borderRadius: 4
+          }]
+        },
+        options: chartOptions
+      });
+    }
+
+    function renderMISTables(completed, catRevenue) {
+      // Category Summary Table
+      const catBody = document.getElementById('mis-summary-category-body');
+      catBody.innerHTML = '';
+      
+      const totalRevenue = completed.reduce((sum, t) => sum + t.total, 0);
+
+      // Aggregates count per category
+      const catQty = {};
+      const catCount = {};
+      completed.forEach(t => {
+        catQty[t.primaryCategory] = (catQty[t.primaryCategory] || 0) + t.qty;
+        catCount[t.primaryCategory] = (catCount[t.primaryCategory] || 0) + 1;
+      });
+
+      Object.keys(PRODUCTS).forEach(cat => {
+        const qty = catQty[cat] || 0;
+        const count = catCount[cat] || 0;
+        const rev = catRevenue[cat] || 0;
+        const share = totalRevenue > 0 ? ((rev / totalRevenue) * 100).toFixed(0) : 0;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><span style="font-weight: 700;">${cat}</span></td>
+          <td>${qty} unit</td>
+          <td>${count}</td>
+          <td style="font-weight: 700; color: var(--color-mis);">${formatIDR(rev)}</td>
+          <td>
+            <div style="display: flex; align-items: center;">
+              <span style="width: 25px; font-variant-numeric: tabular-nums;">${share}%</span>
+              <div class="mini-bar" style="width: ${share * 1.5}px;"></div>
+            </div>
+          </td>
+        `;
+        catBody.appendChild(tr);
+      });
+
+      // Top 10 Sales Table
+      const topSalesBody = document.getElementById('mis-top-sales-body');
+      topSalesBody.innerHTML = '';
+      
+      // Sort completed by total revenue desc
+      const sortedSales = [...completed].sort((a, b) => b.total - a.total).slice(0, 10);
+
+      sortedSales.forEach(t => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="font-family: monospace; font-weight: 700;">${t.id}</td>
+          <td>${t.customerName}</td>
+          <td><span class="badge badge-${t.channel.toLowerCase().replace('-', '')}">${t.channel}</span></td>
+          <td>${t.qty}</td>
+          <td style="color: var(--color-tps); font-weight: 700;">${formatIDR(t.total)}</td>
+          <td><span class="badge badge-${t.status.toLowerCase()}">${t.status}</span></td>
+        `;
+        topSalesBody.appendChild(tr);
+      });
+    }
+
+    function renderMISProgressBars() {
+      // Operating Expenses
+      const expContainer = document.getElementById('mis-expenses-list');
+      expContainer.innerHTML = '';
+      
+      const totalExp = Object.values(state.expenses).reduce((a,b)=>a+b, 0);
+
+      const expenseColors = {
+        "Sewa Ruko": "#f87171", // red
+        "Gaji Karyawan": "#c084fc", // purple
+        "Transportasi & Operasional": "#60a5fa", // blue
+        "Listrik & Air": "#facc15", // yellow
+        "Kerusakan/Penyusutan Barang": "#4ade80" // green
+      };
+
+      Object.keys(state.expenses).forEach(lbl => {
+        const val = state.expenses[lbl];
+        const pct = ((val / totalExp) * 100).toFixed(0);
+        const color = expenseColors[lbl] || "var(--color-mis)";
+        
+        const div = document.createElement('div');
+        div.className = 'progress-row';
+        div.innerHTML = `
+          <div class="progress-labels">
+            <span>${lbl}</span>
+            <span style="color: ${color}; font-weight: 700;">${formatShortIDR(val * 10)}</span>
+          </div>
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" style="width: ${pct}%; background-color: ${color};"></div>
+          </div>
+        `;
+        expContainer.appendChild(div);
+      });
+
+      // Supplier & Restock performance
+      const supContainer = document.getElementById('mis-supplier-list');
+      supContainer.innerHTML = '';
+
+      let criticalCount = 0;
+      Object.keys(state.products).forEach(k => {
+        if (state.products[k].stock <= 5) criticalCount++;
+      });
+
+      const items = [
+        { label: "Pembayaran Lunas", value: state.supplierPerform.lunasPercent, color: "#4ade80" },
+        { label: "Pembayaran Tertunda", value: state.supplierPerform.delayedPercent, color: "#f87171" },
+        { label: "Stok Kritis Perlu Reorder", value: criticalCount * 20, labelOver: `${criticalCount} Produk`, color: "#fb923c" },
+        { label: "Rasio Keterlambatan Bayar", value: state.supplierPerform.latePayRatio, color: "#f87171" }
+      ];
+
+      items.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'progress-row';
+        div.innerHTML = `
+          <div class="progress-labels">
+            <span>${item.label}</span>
+            <span style="color: ${item.color}; font-weight: 700;">${item.labelOver || item.value + '%'}</span>
+          </div>
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" style="width: ${item.value}%; background-color: ${item.color};"></div>
+          </div>
+        `;
+        supContainer.appendChild(div);
+      });
+    }
+
+
+    // 4. DSS COMPONENT LOGIC
+    let dssChart = null;
+
+    function renderDSS() {
+      // Active default scenario calculation
+      switchDSSScenario(state.activeDSSScenario);
+    }
+
+    function switchDSSScenario(num) {
+      state.activeDSSScenario = num;
+      document.querySelectorAll('.dss-scenario-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.dss-scenario-content').forEach(c => c.classList.remove('active'));
+
+      document.getElementById(`dss-btn-scenario${num}`).classList.add('active');
+      document.getElementById(`dss-scen${num}`).classList.add('active');
+
+      if (num === 1) {
+        runScenario1Calculation(true);
+      } else if (num === 2) {
+        runScenario2Calculation();
+      } else if (num === 3) {
+        runScenario3Calculation();
+      } else if (num === 4) {
+        runScenario4Calculation();
+      }
+    }
+
+    // SCENARIO 1: Pricing Adjustment calculation
+    function runScenario1Calculation(initChart = false) {
+      const priceAdj = parseFloat(document.getElementById('dss1-price-slider').value) || 0;
+      const demandAdj = parseFloat(document.getElementById('dss1-demand-slider').value) || 0;
+      const catFocus = document.getElementById('dss1-category-select').value;
+
+      document.getElementById('dss1-price-val').textContent = (priceAdj >= 0 ? '+' : '') + priceAdj + '%';
+      document.getElementById('dss1-demand-val').textContent = (demandAdj >= 0 ? '+' : '') + demandAdj + '%';
+
+      // Find revenue
+      const completed = state.transactions.filter(t => t.status === "Selesai");
+      let currentRev = 0;
+      let currentHpp = 0;
+
+      completed.forEach(t => {
+        if (catFocus === "All" || t.primaryCategory === catFocus) {
+          currentRev += t.total;
+          currentHpp += t.hpp;
+        }
+      });
+
+      // What-if math
+      const pFactor = 1 + (priceAdj / 100);
+      const dFactor = 1 + (demandAdj / 100);
+      const projRev = Math.round(currentRev * pFactor * dFactor);
+      const projHpp = Math.round(currentHpp * dFactor);
+
+      const currentProfit = currentRev - currentHpp;
+      const projProfit = projRev - projHpp;
+      const revDiff = projRev - currentRev;
+      const netProfitDiff = projProfit - currentProfit;
+
+      // Update UI elements
+      document.getElementById('dss1-res-price').textContent = (priceAdj >= 0 ? '+' : '') + priceAdj + '%';
+      document.getElementById('dss1-res-demand').textContent = (demandAdj >= 0 ? '+' : '') + demandAdj + '%';
+      document.getElementById('dss1-res-revcurrent').textContent = formatIDR(currentRev);
+      document.getElementById('dss1-res-revprojected').textContent = formatIDR(projRev);
+
+      const diffCell = document.getElementById('dss1-res-revdiff');
+      diffCell.textContent = (revDiff >= 0 ? '+' : '') + formatIDR(revDiff);
+      diffCell.className = revDiff >= 0 ? 'dss-res-val trend-up' : 'dss-res-val trend-down';
+
+      const statusCell = document.getElementById('dss1-res-netstatus');
+      const recBox = document.getElementById('dss1-rec-box');
+      const recText = document.getElementById('dss1-recommendation-text');
+
+      if (netProfitDiff >= 0) {
+        statusCell.textContent = "✔ POSITIF";
+        statusCell.style.color = "var(--color-tps)";
+        recBox.className = "dss-recommendation";
+        recText.textContent = `Rekomendasi: LANJUTKAN. Kenaikan harga ${priceAdj}% dengan penurunan volume ${Math.abs(demandAdj)}% diproyeksikan menghasilkan keuntungan tambahan sebesar ${formatIDR(netProfitDiff)}.`;
+      } else {
+        statusCell.textContent = "✘ NEGATIF";
+        statusCell.style.color = "#ef4444";
+        recBox.className = "dss-recommendation reject";
+        recText.textContent = `Rekomendasi: TUNDA. Simulasi menunjukkan rugi margin sebesar ${formatIDR(Math.abs(netProfitDiff))} akibat berkurangnya volume penjualan.`;
+      }
+
+      // Render chart comparison (Current vs Proyeksi for key categories)
+      if (initChart) {
+        const catKeys = ["Beras", "Minyak", "Gula", "Mi", "Tepung", "Telur"];
+        const currData = [];
+        const projData = [];
+
+        catKeys.forEach(k => {
+          let r = 0;
+          completed.forEach(t => {
+            if (t.primaryCategory === k) r += t.total;
+          });
+          currData.push(r);
+          
+          if (catFocus === "All" || catFocus === k) {
+            projData.push(Math.round(r * pFactor * dFactor));
+          } else {
+            projData.push(r);
+          }
+        });
+
+        initDSSPricingChart(catKeys, currData, projData);
+      }
+    }
+
+    function initDSSPricingChart(labels, currentData, projectedData) {
+      if (dssChart) dssChart.destroy();
+      const ctx = document.getElementById('chart-dss-pricing-impact').getContext('2d');
+      dssChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Revenue Saat Ini',
+              data: currentData,
+              backgroundColor: 'rgba(59, 130, 246, 0.6)',
+              borderColor: '#3b82f6',
+              borderWidth: 1.5,
+              borderRadius: 4
+            },
+            {
+              label: 'Proyeksi Revenue',
+              data: projectedData,
+              backgroundColor: 'rgba(45, 212, 191, 0.6)',
+              borderColor: '#2dd4bf',
+              borderWidth: 1.5,
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'bottom',
+              labels: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans', size: 9 } }
+            }
+          },
+          scales: {
+            x: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans', size: 9 } } },
+            y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans', size: 9 } } }
+          }
+        }
+      });
+    }
+
+    // SCENARIO 2: Promo Bundling calculation
+    function runScenario2Calculation() {
+      const disc = parseFloat(document.getElementById('dss2-discount-slider').value) || 0;
+      const vol = parseFloat(document.getElementById('dss2-volume-slider').value) || 0;
+
+      document.getElementById('dss2-discount-val').textContent = disc + '%';
+      document.getElementById('dss2-volume-val').textContent = '+' + vol + '%';
+
+      // Focus on high volume basics: Beras, Minyak, Gula
+      const completed = state.transactions.filter(t => t.status === "Selesai");
+      let baseRev = 0;
+      let baseHpp = 0;
+      completed.forEach(t => {
+        if (["Beras", "Minyak", "Gula"].includes(t.primaryCategory)) {
+          baseRev += t.total;
+          baseHpp += t.hpp;
+        }
+      });
+
+      const dFactor = 1 - (disc / 100);
+      const vFactor = 1 + (vol / 100);
+
+      const projRev = Math.round(baseRev * dFactor * vFactor);
+      const projHpp = Math.round(baseHpp * vFactor);
+
+      const currentProfit = baseRev - baseHpp;
+      const projProfit = projRev - projHpp;
+      const profitDiff = projProfit - currentProfit;
+
+      document.getElementById('dss2-res-discount').textContent = `-${disc}%`;
+      document.getElementById('dss2-res-volume').textContent = `+${vol}%`;
+      document.getElementById('dss2-res-currentrev').textContent = formatIDR(baseRev);
+      document.getElementById('dss2-res-projrev').textContent = formatIDR(projRev);
+      
+      const diffCell = document.getElementById('dss2-res-profitdiff');
+      diffCell.textContent = (profitDiff >= 0 ? '+' : '') + formatIDR(profitDiff);
+      diffCell.className = profitDiff >= 0 ? 'dss-res-val trend-up' : 'dss-res-val trend-down';
+
+      const statusCell = document.getElementById('dss2-res-status');
+      const recBox = document.getElementById('dss2-rec-box');
+      const recText = document.getElementById('dss2-recommendation-text');
+      const gauge = document.getElementById('dss2-gauge-val');
+
+      gauge.textContent = (profitDiff >= 0 ? '+' : '') + formatShortIDR(profitDiff);
+      gauge.style.color = profitDiff >= 0 ? 'var(--color-tps)' : '#ef4444';
+
+      if (profitDiff >= 0) {
+        statusCell.textContent = "✔ LAYAK";
+        statusCell.style.color = "var(--color-tps)";
+        recBox.className = "dss-recommendation";
+        recText.textContent = `Rekomendasi: LAYAK DIJALANKAN. Promo Bundling diskon ${disc}% dengan estimasi volume naik ${vol}% memberikan potensi laba bersih tambahan sebesar ${formatIDR(profitDiff)}.`;
+      } else {
+        statusCell.textContent = "✘ RUGI MARGIN";
+        statusCell.style.color = "#ef4444";
+        recBox.className = "dss-recommendation reject";
+        recText.textContent = `Rekomendasi: BATALKAN. Margin diskon ${disc}% terlalu besar dan tidak tertutupi oleh kenaikan volume ${vol}%. Rugi sebesar ${formatIDR(Math.abs(profitDiff))}.`;
+      }
+    }
+
+    // SCENARIO 3: Cashier Staffing Optimization calculation
+    function runScenario3Calculation() {
+      const staff = parseInt(document.getElementById('dss3-staff-slider').value) || 1;
+      const salary = parseFloat(document.getElementById('dss3-salary-slider').value) || 0;
+
+      document.getElementById('dss3-staff-val').textContent = staff + ' Orang';
+      document.getElementById('dss3-salary-val').textContent = formatIDR(salary);
+
+      let waitTime = 12;
+      let complaints = 18;
+      let estRating = 3.7;
+      let status = "Buruk";
+      let statusColor = "#ef4444";
+      let rec = "";
+
+      if (staff === 1) {
+        waitTime = 12;
+        complaints = 18;
+        estRating = 3.7;
+        status = "Kritis";
+        statusColor = "#ef4444";
+        rec = "Rekomendasi: Antrean kasir sangat padat. Sangat disarankan merekrut tambahan kasir di jam sibuk sore hari.";
+      } else if (staff === 2) {
+        waitTime = 4;
+        complaints = 6;
+        estRating = 4.3;
+        status = "Optimal";
+        statusColor = "var(--color-tps)";
+        rec = `Rekomendasi: Tambah 1 kasir (Gaji: ${formatShortIDR(salary)}) terbukti optimal. Menurunkan keluhan antrean hingga 66% & mendongkrak kepuasan ulasan pelanggan.`;
+      } else if (staff === 3) {
+        waitTime = 2;
+        complaints = 2;
+        estRating = 4.6;
+        status = "Sangat Baik";
+        statusColor = "var(--color-mis)";
+        rec = `Rekomendasi: Penambahan 3 kasir meminimalisir antrean, namun beban operasional membengkak (+${formatShortIDR(salary * 2)}) yang mengurangi margin bersih secara signifikan.`;
+      }
+
+      const addedCost = (staff - 1) * salary;
+
+      document.getElementById('dss3-res-waittime').textContent = `${waitTime} Menit`;
+      document.getElementById('dss3-res-complaints').textContent = `${complaints} Kasus`;
+      document.getElementById('dss3-res-cost').textContent = formatShortIDR(salary);
+      
+      const extraCell = document.getElementById('dss3-res-extracost');
+      extraCell.textContent = formatIDR(addedCost);
+      extraCell.style.color = addedCost > 0 ? '#ef4444' : 'var(--text-dark)';
+      
+      document.getElementById('dss3-res-rating').textContent = `${estRating} / 5.0`;
+      
+      const statCell = document.getElementById('dss3-res-status');
+      statCell.textContent = status;
+      statCell.style.color = statusColor;
+
+      const recText = document.getElementById('dss3-recommendation-text');
+      recText.textContent = rec;
+
+      const gauge = document.getElementById('dss3-gauge-val');
+      gauge.textContent = `${waitTime} Menit`;
+      gauge.style.color = waitTime > 5 ? '#ef4444' : 'var(--color-tps)';
+    }
+
+    // SCENARIO 4: Supplier Contract Negotiation calculation
+    function runScenario4Calculation() {
+      const discount = parseFloat(document.getElementById('dss4-discount-slider').value) || 0;
+      const supplier = document.getElementById('dss4-supplier-select').value;
+
+      document.getElementById('dss4-discount-val').textContent = discount + '%';
+
+      // Base items of supply chain
+      const completed = state.transactions.filter(t => t.status === "Selesai");
+      let cogs = 0;
+      completed.forEach(t => {
+        if (["Beras", "Minyak"].includes(t.primaryCategory)) {
+          cogs += t.hpp;
+        }
+      });
+
+      // Scale to annual HPP budget
+      const annualCogs = cogs * 12;
+      const newAnnualCogs = annualCogs * (1 - (discount / 100));
+      const annualSavings = annualCogs - newAnnualCogs;
+
+      document.getElementById('dss4-res-discount').textContent = `${discount}%`;
+      document.getElementById('dss4-res-supplier').textContent = supplier;
+      document.getElementById('dss4-res-currentcogs').textContent = formatShortIDR(annualCogs);
+      document.getElementById('dss4-res-newcogs').textContent = formatShortIDR(newAnnualCogs);
+      
+      const saveCell = document.getElementById('dss4-res-annualsave');
+      saveCell.textContent = formatIDR(annualSavings);
+
+      const recText = document.getElementById('dss4-recommendation-text');
+      recText.textContent = `Rekomendasi: Negosiasi kontrak supplier PT Sinar Utama dengan diskon ${discount}% menghemat HPP tahunan toko sebesar ${formatIDR(annualSavings)}. PRIORITAS UTAMA.`;
+
+      const gauge = document.getElementById('dss4-gauge-val');
+      gauge.textContent = formatShortIDR(annualSavings);
+    }
+
+
+    // 5. ESS COMPONENT LOGIC
+    let essChart = null;
+
+    function renderESS() {
+      // High level metrics
+      const completed = state.transactions.filter(t => t.status === "Selesai");
+      const totalRevenue = completed.reduce((sum, t) => sum + t.total, 0);
+      const restockCost = 118778350; 
+      const netProfit = totalRevenue - restockCost;
+      const totalAll = state.transactions.length;
+      const avgOrder = totalRevenue / totalAll;
+
+      // Rating kepuasan
+      let ratingSum = 0;
+      let ratingCount = 0;
+      Object.keys(state.ratings).forEach(star => {
+        ratingSum += star * state.ratings[star];
+        ratingCount += state.ratings[star];
+      });
+      const avgRating = (ratingSum / ratingCount).toFixed(1);
+
+      // Inventory out of stock count
+      let outOfStockCount = 0;
+      Object.keys(state.products).forEach(k => {
+        if (state.products[k].stock === 0) outOfStockCount++;
+      });
+
+      // Render widgets
+      const essStats = document.getElementById('ess-stats-grid');
+      essStats.innerHTML = `
+        <div class="widget-card" style="border-left: 3px solid var(--color-ess);">
+          <div class="widget-lbl">Omzet Toko Sembako <i data-lucide="trending-up" style="color: var(--color-tps); width: 14px; height: 14px;"></i></div>
+          <div class="widget-val">${formatShortIDR(totalRevenue)}</div>
+          <div class="widget-sub"><span style="color: var(--color-tps); font-weight:700;">&uarr; 1.4%</span> vs target, kecil</div>
+        </div>
+        <div class="widget-card" style="border-left: 3px solid var(--color-mis);">
+          <div class="widget-lbl">Biaya Pengadaan Stok <i data-lucide="package" style="color: var(--color-mis); width: 14px; height: 14px;"></i></div>
+          <div class="widget-val">${formatShortIDR(restockCost)}</div>
+          <div class="widget-sub">80 jenis item terdaftar</div>
+        </div>
+        <div class="widget-card" style="border-left: 3px solid ${netProfit >= 0 ? 'var(--color-tps)' : '#ef4444'};">
+          <div class="widget-lbl">Keuntungan Bersih <i data-lucide="shield" style="color: ${netProfit >= 0 ? 'var(--color-tps)' : '#ef4444'}; width: 14px; height: 14px;"></i></div>
+          <div class="widget-val ${netProfit >= 0 ? 'trend-up' : 'trend-down'}">${formatIDR(netProfit)}</div>
+          <div class="widget-sub">-658.0% margin kotor HPP</div>
+        </div>
+        <div class="widget-card" style="border-left: 3px solid var(--color-dss);">
+          <div class="widget-lbl">Rata-rata Order (Basket) <i data-lucide="shopping-bag" style="color: var(--color-dss); width: 14px; height: 14px;"></i></div>
+          <div class="widget-val">${formatIDR(Math.round(avgOrder))}</div>
+          <div class="widget-sub">Per struk penjualan</div>
+        </div>
+        <div class="widget-card">
+          <div class="widget-lbl">Ulasan Pelanggan <i data-lucide="star" style="color: var(--color-ess); width: 14px; height: 14px;"></i></div>
+          <div class="widget-val" style="color: var(--color-ess);">${avgRating} / 5.0</div>
+          <div class="widget-sub">Kepuasan pelanggan kritis</div>
+        </div>
+        <div class="widget-card" style="border-left: 3px solid #ef4444;">
+          <div class="widget-lbl">Item Habis <i data-lucide="x-circle" style="color: #ef4444; width: 14px; height: 14px;"></i></div>
+          <div class="widget-val trend-down">${outOfStockCount} produk</div>
+          <div class="widget-sub">Dari total 5 kritis</div>
+        </div>
+      `;
+      lucide.createIcons();
+
+      // Render 6-Month Trend Chart (Jan-Jun 2026)
+      initESSTrendChart();
+
+      // Render Strategic KPI
+      renderESSKPIs(totalRevenue);
+
+      // Render MIS and DSS summaries
+      renderESSSummaries(totalRevenue);
+    }
+
+    function initESSTrendChart() {
+      if (essChart) essChart.destroy();
+      
+      const months = ['Jan 26', 'Feb 26', 'Mar 26', 'Apr 26', 'Mei 26', 'Jun 26'];
+      
+      // Calculate monthly totals dynamically based on transaction actualMonth
+      const monthlyRev = [0, 0, 0, 0, 0, 0];
+      const monthlyHpp = [0, 0, 0, 0, 0, 0];
+
+      state.transactions.filter(t => t.status === "Selesai").forEach(t => {
+        const date = new Date(t.actualMonth);
+        const m = date.getMonth(); // 0 = Jan, 5 = Jun
+        if (m >= 0 && m <= 5) {
+          monthlyRev[m] += t.total;
+          monthlyHpp[m] += t.hpp;
+        }
+      });
+
+      // Fixed restock costs representing peak supply chain loading
+      const monthlyRestocks = [10000000, 15000000, 12000000, 20000000, 35000000, 26778350];
+      const monthlyExpenses = [15000000, 15000000, 15000000, 15000000, 18000000, 28400000];
+
+      const monthlyProfits = [];
+      for (let i = 0; i < 6; i++) {
+        monthlyProfits.push(monthlyRev[i] - monthlyRestocks[i] - monthlyExpenses[i]);
+      }
+
+      const ctx = document.getElementById('chart-ess-trend').getContext('2d');
+      essChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: months,
+          datasets: [
+            {
+              label: 'Total Omzet (Revenue)',
+              data: monthlyRev,
+              backgroundColor: 'rgba(236, 72, 153, 0.7)',
+              borderColor: '#ec4899',
+              borderWidth: 1.5,
+              borderRadius: 4
+            },
+            {
+              label: 'Keuntungan Bersih (Profit)',
+              data: monthlyProfits,
+              backgroundColor: 'rgba(16, 185, 129, 0.7)',
+              borderColor: '#10b981',
+              borderWidth: 1.5,
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'top',
+              labels: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans', size: 9 } }
+            }
+          },
+          scales: {
+            x: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans', size: 9 } } },
+            y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans', size: 9 } } }
+          }
+        }
+      });
+    }
+
+    function renderESSKPIs(totalRevenue) {
+      const container = document.getElementById('ess-kpi-list');
+      container.innerHTML = '';
+
+      // Find staff on duty count from DSS slider
+      const staffSlider = document.getElementById('dss3-staff-slider');
+      const staff = staffSlider ? parseInt(staffSlider.value) : 1;
+
+      // Omzet Bulanan (Target Rp 20 Jt)
+      // We take May 2026 total revenue as standard month
+      let mayRev = 0;
+      state.transactions.filter(t => t.status === "Selesai" && t.actualMonth.includes("2026-05")).forEach(t => {
+        mayRev += t.total;
+      });
+      if (mayRev === 0) mayRev = totalRevenue / 3; // fallback
+
+      const targetOmzet = 20000000;
+      const pctOmzet = Math.min(100, Math.round((mayRev / targetOmzet) * 100));
+
+      // Ratings progress
+      let ratingSum = 0;
+      let ratingCount = 0;
+      Object.keys(state.ratings).forEach(star => {
+        ratingSum += star * state.ratings[star];
+        ratingCount += state.ratings[star];
+      });
+      let avgRating = ratingSum / ratingCount;
+      if (staff === 2) avgRating = 4.3; // Reactive update from DSS Staffing!
+      else if (staff === 3) avgRating = 4.6;
+
+      const ratingTarget = 4.5;
+      const pctRating = Math.min(100, Math.round((avgRating / ratingTarget) * 100));
+
+      const kpis = [
+        { label: "Omzet Bulanan (Target Rp 20 Jt)", value: pctOmzet, labelText: `${pctOmzet}%`, color: "#ec4899" },
+        { label: "Rasio Margin Laba Bersih (Target 15%)", value: 0, labelText: "-658%", color: "#3b82f6" },
+        { label: "Rata-rata Rating Ulasan (Target 4.5)", value: pctRating, labelText: `${pctRating}%`, color: "#f59e0b" },
+        { label: "Rasio Kasir Kritis (Staffing)", value: staff === 1 ? 33 : (staff === 2 ? 82 : 95), labelText: staff === 1 ? "Antrean Kritis" : (staff === 2 ? "Optimal" : "Sangat Aman"), color: "#10b981" }
+      ];
+
+      kpis.forEach(kpi => {
+        const div = document.createElement('div');
+        div.className = 'progress-row';
+        div.innerHTML = `
+          <div class="progress-labels">
+            <span>${kpi.label}</span>
+            <span style="color: ${kpi.color}; font-weight:700;">${kpi.labelText}</span>
+          </div>
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" style="width: ${kpi.value}%; background-color: ${kpi.color};"></div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderESSSummaries(totalRevenue) {
+      // Extract main category
+      const completed = state.transactions.filter(t => t.status === "Selesai");
+      const catRevenue = {};
+      completed.forEach(t => {
+        catRevenue[t.primaryCategory] = (catRevenue[t.primaryCategory] || 0) + t.total;
+      });
+      let maxCat = "Beras";
+      let maxCatRev = 0;
+      Object.keys(catRevenue).forEach(k => {
+        if (catRevenue[k] > maxCatRev) {
+          maxCatRev = catRevenue[k];
+          maxCat = k;
+        }
+      });
+
+      // MIS Insights Feed
+      const misFeed = document.getElementById('ess-mis-findings');
+      misFeed.innerHTML = `
+        <div class="ess-insight-item" style="border-left-color: var(--color-tps);">
+          <h5>Kategori Omzet Terbesar: ${maxCat}</h5>
+          <p>Kategori produk ${maxCat} mencatat total penjualan lunas terbesar senilai ${formatShortIDR(maxCatRev)}.</p>
+        </div>
+        <div class="ess-insight-item" style="border-left-color: var(--color-mis);">
+          <h5>Kanal Penjualan Utama: Walk-in</h5>
+          <p>Transaksi pelanggan yang datang langsung (Walk-in) tetap mendominasi dengan lebih dari 50% transaksi log.</p>
+        </div>
+        <div class="ess-insight-item" style="border-left-color: #ef4444;">
+          <h5>Sumber Keluhan Utama: Pelayanan Antrean</h5>
+          <p>Tercatat komplain 'Pelayanan Kurang' & 'Antrean Lama' menguasai 68% dari seluruh ulasan negatif pelanggan.</p>
+        </div>
+      `;
+
+      // DSS Scenario Feeds (read sliders state dynamically)
+      const pAdj = document.getElementById('dss1-price-slider').value;
+      const dAdj = document.getElementById('dss1-demand-slider').value;
+      const dss1ProfitDiff = Math.round(totalRevenue * (pAdj/100) * (1 + dAdj/100));
+
+      const dssFeed = document.getElementById('ess-dss-findings');
+      dssFeed.innerHTML = `
+        <div class="ess-insight-item" style="border-left-color: var(--color-dss);">
+          <h5>Kenaikan Harga Jual +${pAdj}% &rarr; Omzet Naik</h5>
+          <p>Kenaikan harga jual retail dengan dampak elastisitas permintaan volume ${dAdj}% berpotensi menambah omzet ${formatShortIDR(dss1ProfitDiff)}.</p>
+        </div>
+        <div class="ess-insight-item" style="border-left-color: var(--color-ess);">
+          <h5>Diskon Bundling Sembako</h5>
+          <p>Promo bundling diskon 15% beras-minyak menaikkan volume penjualan 25% dan menghasilkan tambahan laba bersih bulanan.</p>
+        </div>
+        <div class="ess-insight-item" style="border-left-color: var(--color-tps);">
+          <h5>Optimasi Kontrak Supplier HPP</h5>
+          <p>Negosiasi kontrak HPP pengadaan dengan PT Sinar Utama berpotensi memotong pengeluaran pokok tahunan hingga 10%.</p>
+        </div>
+      `;
+
+      // Narrative Executive Summary
+      const narrative = document.getElementById('ess-executive-summary-text');
+      narrative.innerHTML = `
+        <strong>Arah Strategis Toko Sembako "Maju Jaya" 2026:</strong><br><br>
+        Berdasarkan analisis data transaksi TPS dan model What-If DSS, Toko Maju Jaya direkomendasikan untuk fokus pada <strong>stabilitas rantai pasok HPP</strong> dan <strong>optimalisasi antrean loket</strong>.<br><br>
+        Omzet total sebesar <strong>${formatShortIDR(totalRevenue)}</strong> dengan profit margin negatif akibat pembelian stok suplai bulk (HPP) sebesar <strong>${formatShortIDR(118778350)}</strong> menuntut tindakan efisiensi segera. 
+        Keterlambatan restok beras & minyak harus diatasi dengan memasang auto-reorder point agar kepuasan pelanggan dapat meningkat melampaui target 4.5/5.0. Penurunan biaya HPP 10% diproyeksikan mampu mendongkrak margin secara berkelanjutan.
+      `;
+    }
+
+    // ON DOM CONTENT LOADED
+    window.addEventListener('DOMContentLoaded', () => {
+      seedSystemData();
+      initClock();
+      populateCartDropdown();
+      renderTPS();
+      
+      // Default creation of icon elements
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
